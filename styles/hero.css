@@ -71,7 +71,8 @@
               padding-block var(--duration-base) var(--ease-editorial);
 }
 
-.site-header.is-scrolled {
+.site-header.is-scrolled,
+.site-header.is-menu-open {
   background-color: var(--header-scrolled-bg);
   background-image: none;
   border-bottom-color: var(--color-border);
@@ -228,34 +229,55 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
   cursor: pointer;
-  transition: border-color var(--duration-fast) var(--ease-editorial);
+  transition: border-color var(--duration-fast) var(--ease-editorial),
+              background-color var(--duration-fast) var(--ease-editorial);
 }
 
-.mobile-menu-toggle:hover {
+.mobile-menu-toggle:hover,
+.mobile-menu-toggle[aria-expanded="true"] {
   border-color: var(--color-accent);
 }
 
-/* Mobile Menu Panel */
+.mobile-menu-toggle .menu-icon-close {
+  display: none;
+}
+
+.mobile-menu-toggle[aria-expanded="true"] .menu-icon-open {
+  display: none;
+}
+
+.mobile-menu-toggle[aria-expanded="true"] .menu-icon-close {
+  display: block;
+}
+
+/* Mobile Menu Backdrop & Solid Panel */
+.mobile-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 48;
+  background-color: rgba(18, 16, 15, 0.62);
+  display: none;
+}
+
+.mobile-drawer-backdrop.is-open {
+  display: block;
+}
+
 .mobile-drawer {
   position: fixed;
   top: var(--header-height, 78px);
   left: 0;
   right: 0;
-  z-index: 45;
-  background-color: var(--color-surface);
+  z-index: 49;
+  background-color: var(--header-scrolled-bg);
   border-bottom: 1px solid var(--color-border);
-  padding: 1rem var(--page-px) 1.5rem;
-  transform: translateY(-8px);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity var(--duration-fast) var(--ease-editorial),
-              transform var(--duration-fast) var(--ease-editorial);
+  box-shadow: 0 24px 48px -12px rgba(18, 16, 15, 0.48);
+  padding: 0.75rem var(--page-px) 1.5rem;
+  display: none;
 }
 
 .mobile-drawer.is-open {
-  transform: translateY(0);
-  opacity: 1;
-  pointer-events: auto;
+  display: block;
 }
 
 .mobile-drawer-list {
@@ -293,7 +315,8 @@
   }
 
   .mobile-menu-toggle,
-  .mobile-drawer {
+  .mobile-drawer,
+  .mobile-drawer-backdrop {
     display: none;
   }
 }

@@ -136,11 +136,22 @@ function initEditorialHeader() {
 function initMobileDrawer() {
   const menuBtn = document.getElementById('mobileMenuBtn');
   const drawer = document.getElementById('mobileDrawer');
+  const header = document.getElementById('siteHeader');
   const menuLabel = document.getElementById('mobileMenuLabel');
   if (!menuBtn || !drawer) return;
 
+  const backdrop = document.createElement('div');
+  backdrop.className = 'mobile-drawer-backdrop';
+  backdrop.setAttribute('aria-hidden', 'true');
+  drawer.parentNode.insertBefore(backdrop, drawer);
+
   const setOpen = (open) => {
+    if (header) {
+      document.documentElement.style.setProperty('--header-height', `${header.offsetHeight}px`);
+      header.classList.toggle('is-menu-open', open);
+    }
     drawer.classList.toggle('is-open', open);
+    backdrop.classList.toggle('is-open', open);
     drawer.setAttribute('aria-hidden', String(!open));
     menuBtn.setAttribute('aria-expanded', String(open));
     if (menuLabel) {
@@ -152,6 +163,8 @@ function initMobileDrawer() {
     const isOpen = drawer.classList.contains('is-open');
     setOpen(!isOpen);
   });
+
+  backdrop.addEventListener('click', () => setOpen(false));
 
   drawer.querySelectorAll('a').forEach((link) => {
     link.addEventListener('click', () => setOpen(false));

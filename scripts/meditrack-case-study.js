@@ -971,6 +971,18 @@
           </div>
         </section>
 
+        <!-- ================================================================
+             CLOSING — LEARNINGS
+             ================================================================ -->
+        <section id="cs-mt-learnings" class="mt-learnings-section mt-reveal" aria-label="Learnings">
+          <div class="mt-learnings-card">
+            <h2 class="mt-learnings-title">Learnings</h2>
+            <p class="mt-learnings-text">
+              Designing MediTrack taught me that meaningful product experiences go beyond digitising operations — they connect real-world workflows with intuitive digital solutions, making everyday tasks simpler, clearer and more efficient.
+            </p>
+          </div>
+        </section>
+
         <!-- Existing Selected Projects Navigation Footer -->
         ${typeof renderExploreMoreWork === 'function' ? renderExploreMoreWork('meditrack') : ''}
       </article>

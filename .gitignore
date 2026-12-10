@@ -6,6 +6,7 @@ Thumbs.db
 *.backup.*
 *.bak
 assets/*backup*
+v1/assets/*backup*
 
 # Temporary logs
 *.log

@@ -1,0 +1,161 @@
+/* ==========================================================================
+   SECTION 02: EXPERTISE STICKY-STACKING DECK & SELECTED WORK INTRO
+   ========================================================================== */
+
+.home-canvas {
+  position: relative;
+  /* Architectural 48x48 grid lines & intersection dots are rendered cleanly on #heroDotCanvas */
+}
+
+/* --------------------------------------------------------------------------
+   WHAT I DO — HEADER + EXPERTISE STICKY CARD STACK
+   -------------------------------------------------------------------------- */
+.expertise-section {
+  position: relative;
+  padding-top: clamp(4.5rem, 8vw, 7.5rem);
+  padding-bottom: clamp(4.5rem, 8vw, 7.5rem);
+}
+
+.expertise-header {
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.expertise-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-family: var(--font-sans);
+  font-size: clamp(0.6875rem, 1.05vw, 0.78125rem);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: var(--hero-eyebrow-gap);
+}
+
+.expertise-heading {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.75rem, 6.2vw, 5.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.024em;
+  color: var(--color-text-primary);
+}
+
+.expertise-heading-dot {
+  color: var(--color-accent);
+}
+
+.expertise-deck {
+  width: 100%;
+  max-width: 820px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2rem, 5vh, 3.5rem);
+  padding-bottom: clamp(2.5rem, 6vh, 4.5rem);
+}
+
+.expertise-card {
+  position: sticky;
+  top: calc(var(--header-height, 84px) + var(--stack-offset, 24px));
+  border-radius: 16px;
+  padding: clamp(2rem, 4.5vw, 3.5rem) clamp(1.5rem, 4.5vw, 3.5rem);
+  color: #F5F1EB;
+  border: 1px solid rgba(245, 241, 235, 0.14);
+  box-shadow: 0 24px 56px -18px rgba(18, 15, 24, 0.42);
+  transform-origin: center top;
+  will-change: transform, opacity;
+  transition: box-shadow var(--duration-base) var(--ease-editorial);
+}
+
+.expertise-card--01 {
+  --stack-offset: 20px;
+  background: linear-gradient(155deg, #171B30 0%, #1F2340 100%);
+  z-index: 1;
+}
+
+.expertise-card--02 {
+  --stack-offset: 38px;
+  background: linear-gradient(155deg, #271C4E 0%, #37256E 100%);
+  z-index: 2;
+}
+
+.expertise-card--03 {
+  --stack-offset: 56px;
+  background: linear-gradient(155deg, #2B1838 0%, #3C204C 100%);
+  z-index: 3;
+}
+
+.expertise-card--04 {
+  --stack-offset: 74px;
+  background: linear-gradient(155deg, #211E18 0%, #2B2720 100%);
+  z-index: 4;
+}
+
+.expertise-card-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(245, 241, 235, 0.68);
+  margin-bottom: clamp(1.25rem, 3vw, 2.25rem);
+}
+
+.expertise-card-title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: #F5F1EB;
+  margin-bottom: clamp(1rem, 2.2vw, 1.5rem);
+}
+
+.expertise-card-desc {
+  font-family: var(--font-sans);
+  font-size: clamp(0.9375rem, 1.25vw, 1.0625rem);
+  font-weight: 400;
+  line-height: 1.65;
+  color: rgba(245, 241, 235, 0.78);
+  max-width: 56ch;
+  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.expertise-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  list-style: none;
+}
+
+.expertise-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.4375rem 0.875rem;
+  border: 1px solid rgba(245, 241, 235, 0.22);
+  border-radius: 3px;
+  background-color: rgba(245, 241, 235, 0.04);
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(245, 241, 235, 0.86);
+}
+
+@media (max-width: 767px) {
+  .expertise-card--01 { --stack-offset: 12px; }
+  .expertise-card--02 { --stack-offset: 24px; }
+  .expertise-card--03 { --stack-offset: 36px; }
+  .expertise-card--04 { --stack-offset: 48px; }
+}
+
+@media (max-height: 680px) {
+  .expertise-card {
+    position: relative;
+    top: 0;
+  }
+}

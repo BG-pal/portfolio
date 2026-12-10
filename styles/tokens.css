@@ -1,0 +1,196 @@
+/* ==========================================================================
+   DESIGN TOKENS — EDITORIAL PORTFOLIO SYSTEM
+   Palette strictly constrained to the defined design system.
+   ========================================================================== */
+
+:root {
+  /* Color System (Light — Default Editorial Canvas) */
+  --color-bg: #F5F1EB;
+  --color-text-primary: #252321;
+  --color-text-secondary: #77716D;
+  --color-accent: #7C3AED;
+  --color-accent-soft: rgba(124, 58, 237, 0.12);
+  --color-surface: #FBF9F5;
+  --color-border: #DED8D0;
+
+  /* Architectural Grid & Interactive Tokens (Derived from Palette) */
+  --grid-line: rgba(222, 216, 208, 0.58);
+  --grid-dot: rgba(119, 113, 109, 0.28);
+  --header-scrolled-bg: #F5F1EB;
+  --cta-primary-bg: #7C3AED;
+  --cta-primary-text: #FBF9F5;
+  --cta-primary-hover-bg: #252321;
+  --cta-primary-hover-text: #FBF9F5;
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Layout & Reusable Spacing System */
+  --content-max: 1240px;
+  --page-px: clamp(1rem, 5vw, 1.25rem);        /* < 375px: 16px–20px */
+  --nav-py: clamp(1.125rem, 2.5vw, 1.375rem);  /* Mobile nav: 18px–22px */
+  --hero-nav-gap: clamp(2.25rem, 8vw, 3rem);   /* Mobile nav-to-hero: 36px–48px */
+  --hero-eyebrow-gap: clamp(1rem, 1.6vw, 1.5rem);         /* 16px–24px */
+  --hero-headline-gap: clamp(1.25rem, 2vw, 1.75rem);      /* 20px–28px */
+  --hero-description-gap: clamp(1.75rem, 2.6vw, 2.25rem); /* 28px–36px */
+  --hero-bottom-space: clamp(3rem, 8vw, 4rem);            /* Mobile bottom: 48px–64px */
+  --radius-sm: 4px;
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 200ms;
+  --duration-base: 380ms;
+  --duration-slow: 700ms;
+
+  /* Compatibility Aliases for Preserved Case Study Views */
+  --bg: var(--color-bg);
+  --sec-bg: var(--color-surface);
+  --card: var(--color-surface);
+  --text-main: var(--color-text-primary);
+  --text-heading: var(--color-text-primary);
+  --text-body: var(--color-text-primary);
+  --text-sec: var(--color-text-secondary);
+  --accent: var(--color-accent);
+  --hover-accent: var(--color-accent);
+  --border: var(--color-border);
+  --font-serif: var(--font-display);
+  --font-heading: var(--font-display);
+  --shadow-color: rgba(37, 35, 33, 0.08);
+}
+
+/* Deliberate Breakpoint Spacing Tokens */
+@media (min-width: 375px) {
+  :root {
+    --page-px: clamp(1.25rem, 4.2vw, 1.5rem); /* Mobile 375–767px: 20px–24px */
+  }
+}
+
+@media (min-width: 768px) {
+  :root {
+    --page-px: clamp(2rem, 3.9vw, 2.5rem);    /* Tablet 768–1023px: 32px–40px */
+    --nav-py: clamp(1.5rem, 2vw, 1.75rem);    /* Desktop nav: 24px–28px */
+    --hero-nav-gap: clamp(3rem, 5.5vw, 4rem); /* Tablet nav-to-hero: 48px–64px */
+    --hero-bottom-space: clamp(5rem, 6.8vw, 6.5rem); /* 80px–104px */
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --page-px: clamp(3rem, 4.8vw, 4rem);      /* Laptop 1024–1199px: 48px–64px */
+    --hero-nav-gap: clamp(5rem, 6.5vw, 6.5rem); /* 80px–104px */
+  }
+}
+
+@media (min-width: 1200px) {
+  :root {
+    --page-px: clamp(4rem, 5.8vw, 5.5rem);    /* Desktop 1200–1439px: 64px–88px */
+    --hero-nav-gap: clamp(5.25rem, 6.8vw, 7rem); /* 84px–112px */
+    --hero-bottom-space: clamp(5.25rem, 6.8vw, 7rem);
+  }
+}
+
+@media (min-width: 1440px) {
+  :root {
+    --page-px: clamp(5.5rem, 6.2vw, 7.5rem);  /* Large desktop 1440px+: 88px–120px */
+    --nav-py: clamp(1.625rem, 1.8vw, 2rem);   /* 26px–32px */
+    --hero-nav-gap: clamp(5.75rem, 6.6vw, 7.5rem); /* 92px–120px */
+    --hero-bottom-space: clamp(5.75rem, 6.6vw, 7.5rem); /* 92px–120px */
+  }
+}
+
+/* Keep 1366x768 / short laptop viewports cleanly above the fold within spec bounds */
+@media (min-width: 1024px) and (max-height: 800px) {
+  :root {
+    --nav-py: 1.5rem;              /* 24px */
+    --hero-nav-gap: 5rem;          /* 80px */
+    --hero-bottom-space: 5rem;     /* 80px */
+  }
+}
+
+/* Optional Subtle Dark Theme — Strictly Derived from Existing Palette */
+[data-theme="dark"] {
+  --color-bg: #252321;
+  --color-text-primary: #F5F1EB;
+  --color-text-secondary: rgba(245, 241, 235, 0.72);
+  --color-accent: #7C3AED;
+  --color-accent-soft: rgba(124, 58, 237, 0.22);
+  --color-surface: rgba(251, 249, 245, 0.05);
+  --color-border: rgba(222, 216, 208, 0.2);
+
+  --grid-line: rgba(222, 216, 208, 0.07);
+  --grid-dot: rgba(245, 241, 235, 0.16);
+  --header-scrolled-bg: #252321;
+  --cta-primary-bg: #7C3AED;
+  --cta-primary-text: #FBF9F5;
+  --cta-primary-hover-bg: #F5F1EB;
+  --cta-primary-hover-text: #252321;
+
+  --shadow-color: rgba(0, 0, 0, 0.28);
+}
+
+/* Base Reset & Accessibility Defaults */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.theme-transitioning,
+.theme-transitioning body {
+  transition: background-color var(--duration-base) var(--ease-editorial),
+              color var(--duration-base) var(--ease-editorial);
+}
+
+::selection {
+  background-color: var(--color-accent-soft);
+  color: var(--color-text-primary);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.625rem 1rem;
+  background: var(--color-accent);
+  color: var(--cta-primary-text);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.hidden {
+  display: none !important;
+}

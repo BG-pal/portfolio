@@ -1,0 +1,399 @@
+/* ==========================================================================
+   ABOUT PAGE — TWO-COLUMN EDITORIAL & OFFSET PORTRAIT LAYOUT
+   Matches reference composition: Left heading/copy/rule/italic stats,
+   Right portrait frame with offset accent border.
+   ========================================================================== */
+
+.about-section {
+  position: relative;
+  z-index: 1;
+  padding-top: calc(var(--header-height, calc(var(--nav-py) * 2 + 36px)) + var(--hero-nav-gap));
+  padding-bottom: clamp(4.5rem, 8vw, 7.5rem);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .about-grid {
+    grid-template-columns: minmax(0, 1.32fr) minmax(300px, 0.85fr);
+    gap: clamp(3rem, 6vw, 5.5rem);
+  }
+}
+
+.about-left {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.about-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-family: var(--font-sans);
+  font-size: clamp(0.6875rem, 1.05vw, 0.78125rem);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: var(--hero-eyebrow-gap);
+}
+
+.about-heading {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.25rem, 3.85vw, 3.625rem);
+  line-height: 1.08;
+  letter-spacing: -0.022em;
+  color: var(--color-text-primary);
+  margin-bottom: clamp(1.5rem, 2.8vw, 2.25rem);
+}
+
+.about-heading-accent {
+  font-style: italic;
+  color: var(--color-accent);
+}
+
+.about-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.125rem;
+  max-width: 58ch;
+}
+
+.about-lead {
+  font-family: var(--font-sans);
+  font-size: clamp(0.96875rem, 1.15vw, 1.0625rem);
+  font-weight: 400;
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+}
+
+.about-body {
+  font-family: var(--font-sans);
+  font-size: clamp(0.9375rem, 1.1vw, 1rem);
+  font-weight: 400;
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+}
+
+.about-quote {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.1875rem, 1.65vw, 1.4375rem);
+  line-height: 1.45;
+  color: var(--color-text-primary);
+  padding-left: 1.125rem;
+  border-left: 2px solid var(--color-accent);
+  margin-top: 0.25rem;
+}
+
+/* --------------------------------------------------------------------------
+   RIGHT COLUMN: PORTRAIT WITH OFFSET ACCENT BORDER FRAME
+   -------------------------------------------------------------------------- */
+.about-right {
+  width: 100%;
+  max-width: 440px;
+}
+
+@media (min-width: 960px) {
+  .about-right {
+    justify-self: end;
+    max-width: none;
+    padding-right: 14px;
+    padding-bottom: 14px;
+  }
+}
+
+.about-portrait-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.about-portrait-accent {
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid var(--color-accent);
+  transform: translate(14px, 14px);
+  pointer-events: none;
+  z-index: 0;
+  transition: transform var(--duration-base) var(--ease-editorial);
+}
+
+.about-portrait-wrap:hover .about-portrait-accent {
+  transform: translate(10px, 10px);
+}
+
+.about-portrait-frame {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+.about-portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+  transition: transform 650ms var(--ease-editorial);
+}
+
+.about-portrait-wrap:hover .about-portrait-img {
+  transform: scale(1.02);
+}
+
+@media (max-width: 959px) {
+  .about-right {
+    padding-right: 12px;
+    padding-bottom: 12px;
+  }
+
+  .about-portrait-accent {
+    transform: translate(12px, 12px);
+  }
+}
+
+/* ==========================================================================
+   PHOTOGRAPHY SECTION — FULL-BLEED CURVED CLOTHESLINE GALLERY
+   ========================================================================== */
+.photography-section {
+  position: relative;
+  z-index: 1;
+  border-top: 1px solid var(--color-border);
+  padding-top: clamp(4.5rem, 8vw, 7rem);
+  padding-bottom: clamp(4.5rem, 8vw, 7.5rem);
+  overflow: hidden;
+}
+
+.photography-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  margin-bottom: clamp(2rem, 4vw, 3.25rem);
+}
+
+.photography-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-family: var(--font-sans);
+  font-size: clamp(0.6875rem, 1.05vw, 0.78125rem);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.photography-heading {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.5rem, 5.2vw, 4.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.024em;
+  color: var(--color-text-primary);
+}
+
+.photography-heading-dot {
+  color: var(--color-accent);
+}
+
+.photography-subtitle {
+  font-family: var(--font-sans);
+  font-size: clamp(0.96875rem, 1.2vw, 1.0625rem);
+  font-weight: 400;
+  line-height: 1.68;
+  color: var(--color-text-secondary);
+  max-width: 56ch;
+}
+
+/* Full-Bleed Clothesline Stage */
+.clothesline-bleed {
+  position: relative;
+  width: 100%;
+  height: clamp(320px, 28vw, 390px);
+  overflow: hidden;
+  user-select: none;
+}
+
+/* Subtle Drifting Pixel Clouds */
+.clothesline-clouds {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 90px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.pixel-cloud {
+  position: absolute;
+  width: 44px;
+  height: 18px;
+  color: var(--color-border);
+  opacity: 0.68;
+  animation: cloudDrift 48s linear infinite;
+}
+
+.pixel-cloud--1 { top: 10px; left: 16%; animation-duration: 54s; }
+.pixel-cloud--2 { top: 24px; left: 32%; width: 36px; opacity: 0.5; animation-duration: 62s; }
+.pixel-cloud--3 { top: 8px;  left: 56%; animation-duration: 50s; }
+.pixel-cloud--4 { top: 20px; left: 78%; width: 38px; opacity: 0.55; animation-duration: 58s; }
+
+@keyframes cloudDrift {
+  0%   { transform: translateX(0); }
+  50%  { transform: translateX(28px); }
+  100% { transform: translateX(0); }
+}
+
+/* Full-Bleed Catenary Wire */
+.clothesline-wire {
+  position: absolute;
+  top: 22px;
+  left: 0;
+  width: 100%;
+  height: 120px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Perched Pixel Birds */
+.clothesline-birds {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.pixel-bird {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 22px;
+  height: 17px;
+  transform: translate(-50%, -100%);
+}
+
+/* Continuous Curve-Riding Polaroid Track */
+.clothesline-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+}
+
+.polaroid-slot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: clamp(148px, 13.5vw, 196px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: 50% 0px;
+  will-change: transform;
+}
+
+.polaroid-slot:hover {
+  z-index: 20;
+}
+
+/* Neutral Minimal Clothespin Clip */
+.polaroid-pin {
+  position: relative;
+  width: 9px;
+  height: 20px;
+  margin-top: -10px;
+  margin-bottom: -7px;
+  z-index: 4;
+  border-radius: 2px;
+  background-color: var(--color-border);
+  border: 1px solid rgba(119, 113, 109, 0.25);
+  box-shadow: 0 2px 5px rgba(37, 35, 33, 0.14);
+  transition: background-color var(--duration-fast) var(--ease-editorial),
+              border-color var(--duration-fast) var(--ease-editorial);
+}
+
+.polaroid-slot:hover .polaroid-pin {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+/* Rounded Polaroid Frame (Matches Reference Card Proportions) */
+.polaroid-card {
+  width: 100%;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 10px;
+  box-shadow: 0 12px 28px -14px rgba(37, 35, 33, 0.18);
+  transition: transform 320ms var(--ease-editorial),
+              border-color 220ms var(--ease-editorial),
+              box-shadow 320ms var(--ease-editorial);
+}
+
+.polaroid-slot:hover .polaroid-card {
+  transform: translateY(-6px) scale(1.045);
+  border-color: var(--color-accent);
+  box-shadow: 0 22px 38px -16px rgba(37, 35, 33, 0.28);
+}
+
+.polaroid-photo {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 6px;
+  background-color: var(--color-bg);
+}
+
+.polaroid-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.polaroid-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px dashed var(--color-border);
+  background: linear-gradient(155deg, var(--color-bg) 0%, var(--color-accent-soft) 100%);
+  color: var(--color-text-secondary);
+}
+
+.polaroid-cam-icon {
+  width: 22px;
+  height: 22px;
+  color: var(--color-accent);
+  opacity: 0.78;
+}
+
+.polaroid-slot-num {
+  font-family: var(--font-sans);
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: var(--color-text-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pixel-cloud {
+    animation: none;
+  }
+
+  .polaroid-card {
+    transition: none;
+  }
+}

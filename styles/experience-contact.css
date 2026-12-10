@@ -1,0 +1,348 @@
+/* ==========================================================================
+   SECTION 05: MY JOURNEY (EXPERIENCE) & SECTION 06: GET IN TOUCH + FOOTER
+   ========================================================================== */
+
+.experience-section {
+  position: relative;
+  z-index: 1;
+  padding-top: clamp(4rem, 7.5vw, 7rem);
+  padding-bottom: clamp(4.5rem, 8vw, 7.5rem);
+}
+
+.experience-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.experience-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-family: var(--font-sans);
+  font-size: clamp(0.6875rem, 1.05vw, 0.78125rem);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.experience-heading {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.75rem, 6.2vw, 5.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.024em;
+  color: var(--color-text-primary);
+}
+
+.experience-heading-dot {
+  color: var(--color-accent);
+}
+
+/* --------------------------------------------------------------------------
+   ARCHITECTURAL EXPERIENCE ROWS (Matches Reference Video)
+   -------------------------------------------------------------------------- */
+.experience-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--color-border);
+}
+
+.experience-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem 2rem;
+  padding-block: clamp(2rem, 4vw, 3rem);
+  border-bottom: 1px solid var(--color-border);
+  transition: background-color var(--duration-fast) var(--ease-editorial);
+}
+
+@media (min-width: 900px) {
+  .experience-row {
+    grid-template-columns: minmax(180px, 1.15fr) minmax(0, 2.5fr) auto;
+    gap: 2.5rem;
+    align-items: start;
+  }
+}
+
+.experience-company {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.375rem, 2.1vw, 1.875rem);
+  line-height: 1.15;
+  color: var(--color-text-primary);
+  transition: color var(--duration-fast) var(--ease-editorial);
+}
+
+.experience-row:hover .experience-company,
+.experience-row--current .experience-company {
+  color: var(--color-accent);
+}
+
+.experience-company-sub {
+  display: block;
+  margin-top: 0.375rem;
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.experience-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.experience-role {
+  font-family: var(--font-sans);
+  font-size: clamp(1.0625rem, 1.35vw, 1.25rem);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--color-text-primary);
+}
+
+.experience-desc {
+  font-family: var(--font-sans);
+  font-size: clamp(0.9375rem, 1.1vw, 1rem);
+  font-weight: 400;
+  line-height: 1.68;
+  color: var(--color-text-secondary);
+  max-width: 60ch;
+}
+
+.experience-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  margin-top: 0.5rem;
+}
+
+.experience-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4375rem;
+  min-height: 36px;
+  padding: 0.375rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+  background-color: var(--color-surface);
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  transition: border-color var(--duration-fast) var(--ease-editorial),
+              color var(--duration-fast) var(--ease-editorial),
+              background-color var(--duration-fast) var(--ease-editorial);
+}
+
+.experience-chip:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  background-color: var(--color-accent-soft);
+}
+
+.experience-period {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.experience-row--current .experience-period {
+  color: var(--color-accent);
+}
+
+@media (max-width: 899px) {
+  .experience-period {
+    order: -1;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   SECTION 06: GET IN TOUCH (Centered Editorial CTA)
+   -------------------------------------------------------------------------- */
+.contact-section {
+  position: relative;
+  z-index: 1;
+  border-top: 1px solid var(--color-border);
+  padding-top: clamp(5rem, 9vw, 8.5rem);
+  padding-bottom: clamp(4.5rem, 8vw, 7.5rem);
+  text-align: center;
+}
+
+.contact-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.contact-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-family: var(--font-sans);
+  font-size: clamp(0.6875rem, 1.05vw, 0.78125rem);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.contact-heading {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(3rem, 7.5vw, 6.25rem);
+  line-height: 0.96;
+  letter-spacing: -0.028em;
+  color: var(--color-text-primary);
+  margin-bottom: clamp(1.25rem, 2.5vw, 1.75rem);
+}
+
+.contact-heading-dot {
+  color: var(--color-accent);
+}
+
+.contact-subtitle {
+  font-family: var(--font-sans);
+  font-size: clamp(0.9375rem, 1.2vw, 1.0625rem);
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--color-text-secondary);
+  max-width: 48ch;
+  margin-bottom: clamp(1.75rem, 3.2vw, 2.5rem);
+}
+
+.contact-email {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.375rem, 2.9vw, 2.375rem);
+  line-height: 1.2;
+  color: var(--color-text-primary);
+  text-decoration: none;
+  border-bottom: 1.5px solid var(--color-accent);
+  padding-bottom: 0.25rem;
+  word-break: break-word;
+  transition: color var(--duration-fast) var(--ease-editorial),
+              border-color var(--duration-fast) var(--ease-editorial);
+}
+
+.contact-email:hover {
+  color: var(--color-accent);
+}
+
+.contact-socials {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem 2rem;
+  margin-top: clamp(2rem, 3.8vw, 2.75rem);
+}
+
+.contact-social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 44px;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-editorial);
+}
+
+.contact-social-link:hover {
+  color: var(--color-accent);
+}
+
+/* --------------------------------------------------------------------------
+   MINIMAL EDITORIAL FOOTER
+   -------------------------------------------------------------------------- */
+.site-footer {
+  position: relative;
+  z-index: 1;
+  border-top: 1px solid var(--color-border);
+  padding-block: clamp(1.375rem, 2.5vw, 1.875rem);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+}
+
+.footer-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: var(--color-text-secondary);
+}
+
+.footer-dot {
+  color: var(--color-accent);
+}
+
+.footer-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.footer-role {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: var(--color-text-secondary);
+}
+
+.back-to-top-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-text-primary);
+  text-decoration: none;
+  font-size: 0.875rem;
+  transition: border-color var(--duration-fast) var(--ease-editorial),
+              color var(--duration-fast) var(--ease-editorial),
+              background-color var(--duration-fast) var(--ease-editorial),
+              transform var(--duration-fast) var(--ease-editorial);
+}
+
+.back-to-top-btn:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  background-color: var(--color-accent-soft);
+  transform: translateY(-2px);
+}

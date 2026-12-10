@@ -1,0 +1,219 @@
+/* ==========================================================================
+   SECTION 04: SELECTED WORK / CASE STUDIES (Uniform 2-Column Grid)
+   Matches reference card anatomy (rounded media + circular corner arrow +
+   clean unboxed editorial typography below), 2 equal cards per row.
+   ========================================================================== */
+
+.work-section {
+  position: relative;
+  z-index: 1;
+  padding-top: clamp(3.5rem, 7vw, 6.5rem);
+  padding-bottom: clamp(5rem, 9vw, 8.5rem);
+}
+
+.work-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.work-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-family: var(--font-sans);
+  font-size: clamp(0.6875rem, 1.05vw, 0.78125rem);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.work-heading {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.75rem, 6.2vw, 5.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.024em;
+  color: var(--color-text-primary);
+}
+
+.work-heading-dot {
+  color: var(--color-accent);
+}
+
+/* --------------------------------------------------------------------------
+   UNIFORM 2-PER-ROW HORIZONTAL GRID
+   -------------------------------------------------------------------------- */
+.work-bento-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2.5rem, 4.5vw, 3.25rem) clamp(1.5rem, 2.5vw, 2.25rem);
+}
+
+@media (min-width: 768px) {
+  .work-bento-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(2.75rem, 4.5vw, 3.75rem) clamp(1.75rem, 2.5vw, 2.25rem);
+    align-items: stretch;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   CASE STUDY CARD ANATOMY (Reference Video Style)
+   -------------------------------------------------------------------------- */
+.work-bento-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.work-card-link {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  height: 100%;
+}
+
+.work-card-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  margin-bottom: 1.25rem;
+  transition: border-color var(--duration-base) var(--ease-editorial),
+              box-shadow var(--duration-base) var(--ease-editorial);
+}
+
+.work-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 650ms var(--ease-editorial);
+}
+
+.work-card-link:hover .work-card-media,
+.work-card-link:focus-visible .work-card-media {
+  border-color: var(--color-accent);
+  box-shadow: 0 22px 44px -20px var(--shadow-color);
+}
+
+.work-card-link:hover .work-card-img,
+.work-card-link:focus-visible .work-card-img {
+  transform: scale(1.03);
+}
+
+/* Circular Corner Action Arrow (Matches Video Top-Right Button) */
+.work-card-arrow {
+  position: absolute;
+  top: 0.875rem;
+  right: 0.875rem;
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.875rem;
+  line-height: 1;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: background-color var(--duration-fast) var(--ease-editorial),
+              color var(--duration-fast) var(--ease-editorial),
+              border-color var(--duration-fast) var(--ease-editorial),
+              transform var(--duration-fast) var(--ease-editorial);
+}
+
+.work-card-link:hover .work-card-arrow,
+.work-card-link:focus-visible .work-card-arrow {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #FBF9F5;
+  transform: translate(2px, -2px);
+}
+
+/* Unboxed Editorial Text Block Below Media */
+.work-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  gap: 0.5rem;
+}
+
+.work-card-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.work-card-title {
+  font-family: var(--font-sans);
+  font-size: clamp(1.125rem, 1.45vw, 1.375rem);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--color-text-primary);
+  transition: color var(--duration-fast) var(--ease-editorial);
+}
+
+.work-card-link:hover .work-card-title,
+.work-card-link:focus-visible .work-card-title {
+  color: var(--color-accent);
+}
+
+.work-card-domain {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.work-card-desc {
+  font-family: var(--font-sans);
+  font-size: clamp(0.875rem, 1.05vw, 0.96875rem);
+  font-weight: 400;
+  line-height: 1.62;
+  color: var(--color-text-secondary);
+  max-width: 58ch;
+}
+
+.work-card-meta {
+  margin-top: auto;
+  padding-top: 0.35rem;
+  font-family: var(--font-sans);
+  font-size: 0.78125rem;
+  font-weight: 400;
+  color: var(--color-text-secondary);
+  opacity: 0.88;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-card-img,
+  .work-card-arrow,
+  .work-card-title,
+  .work-card-media {
+    transition: none;
+  }
+
+  .work-card-link:hover .work-card-img {
+    transform: none;
+  }
+}
+
+/* Preserved #work/:id Case Study Container Spacing */
+#caseStudyView {
+  padding-top: calc(var(--header-height, 84px) + 2.5rem);
+  padding-bottom: 5rem;
+  min-height: 100vh;
+}

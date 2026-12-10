@@ -3,7 +3,586 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pallavi B G — Portfolio</title>
+  <title>Pallavi B G — UI/UX &amp; Product Designer</title>
+  <meta name="description" content="Portfolio of Pallavi B G, Product Designer creating user-centred digital experiences across Healthcare, EdTech, Recruitment, and CRM." />
+
+  <!-- Google Fonts: Cormorant Garamond, DM Sans & Noto Serif Kannada -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..500&family=Noto+Serif+Kannada:wght@500&display=swap" rel="stylesheet" />
+
+  <!-- Global Design Tokens, Hero & Section Styles -->
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/hero.css" />
+  <link rel="stylesheet" href="styles/expertise.css" />
+  <link rel="stylesheet" href="styles/work.css" />
+  <link rel="stylesheet" href="styles/experience-contact.css" />
+  <link rel="stylesheet" href="styles/meditrack-case-study.css" />
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var p = params.get('theme');
+        var saved = localStorage.getItem('pallavi_v2_theme');
+        if (p === 'dark' || (!p && saved === 'dark')) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
-<body></body>
+<body>
+  <!-- Opening Editorial Greeting Preloader (Plays on every load & refresh) -->
+  <div id="introPreloader" class="intro-preloader" aria-hidden="true">
+    <div class="intro-stage">
+      <span id="introWord" class="intro-word">Hello</span>
+      <span id="introDot" class="intro-dot"></span>
+    </div>
+  </div>
+
+  <a href="#hero" class="skip-link">Skip to main content</a>
+
+  <!-- Minimal Architectural Header -->
+  <header id="siteHeader" class="site-header">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand-wordmark" aria-label="Pallavi B G — Home">
+        <span>PALLAVI B G</span><span class="brand-dot" aria-hidden="true">.</span>
+      </a>
+
+      <nav class="nav-actions" aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="#work" class="nav-link">Work</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+
+        <span class="nav-divider" aria-hidden="true"></span>
+
+        <button
+          id="themeToggleBtn"
+          type="button"
+          class="theme-toggle"
+          aria-label="Switch to dark theme"
+          aria-pressed="false"
+          title="Toggle color theme"
+        >
+          <!-- Sun icon (shown in light mode) -->
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <line x1="12" y1="2.5" x2="12" y2="4.5"></line>
+            <line x1="12" y1="19.5" x2="12" y2="21.5"></line>
+            <line x1="5.28" y1="5.28" x2="6.7" y2="6.7"></line>
+            <line x1="17.3" y1="17.3" x2="18.72" y2="18.72"></line>
+            <line x1="2.5" y1="12" x2="4.5" y2="12"></line>
+            <line x1="19.5" y1="12" x2="21.5" y2="12"></line>
+            <line x1="5.28" y1="18.72" x2="6.7" y2="17.3"></line>
+            <line x1="17.3" y1="6.7" x2="18.72" y2="5.28"></line>
+          </svg>
+          <!-- Moon icon (shown in dark mode) -->
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          class="mobile-menu-toggle"
+          aria-label="Toggle navigation menu"
+          aria-controls="mobileDrawer"
+          aria-expanded="false"
+        >
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <line x1="1.5" y1="5" x2="14.5" y2="5"></line>
+            <line x1="1.5" y1="11" x2="14.5" y2="11"></line>
+          </svg>
+          <span id="mobileMenuLabel">MENU</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobileDrawer" class="mobile-drawer" aria-hidden="true">
+    <nav aria-label="Mobile Navigation">
+      <ul class="mobile-drawer-list">
+        <li>
+          <a href="#work" class="mobile-drawer-link">
+            <span>Work</span>
+            <span aria-hidden="true">01</span>
+          </a>
+        </li>
+        <li>
+          <a href="about.html" class="mobile-drawer-link">
+            <span>About</span>
+            <span aria-hidden="true">02</span>
+          </a>
+        </li>
+        <li>
+          <a href="#contact" class="mobile-drawer-link">
+            <span>Contact</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+  <!-- Preserved Case Study Router Mount (for existing #work/:id routes) -->
+  <div id="caseStudyView" class="hidden">
+    <div class="container" id="caseStudyContent"></div>
+  </div>
+
+  <!-- Primary Homepage Container -->
+  <main id="homeView" class="home-canvas">
+    <!-- Viewport-Locked Interactive Cursor Dot Field (Aligned 1:1 to 48px Architectural Grid) -->
+    <canvas id="heroDotCanvas" class="page-dot-canvas" aria-hidden="true"></canvas>
+
+    <section id="hero" class="hero-section" aria-label="Hero Introduction">
+
+      <div class="container hero-body">
+        <!-- Eyebrow Row -->
+        <div class="hero-meta-row reveal-item reveal-delay-1">
+          <div class="hero-eyebrow">
+            <svg class="eyebrow-diamond" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <path d="M6 1L11 6L6 11L1 6L6 1Z" stroke="currentColor" stroke-width="1.2" />
+            </svg>
+            <span>UI/UX DESIGNER · PRODUCT DESIGNER</span>
+          </div>
+        </div>
+
+        <!-- Editorial Cormorant Garamond Display Headline with Interactive Word Tint -->
+        <h1 class="hero-headline reveal-item reveal-delay-2">
+          <span class="hero-line">
+            <span class="headline-word">Designing</span>
+            <span class="headline-word">digital</span>
+            <span class="headline-word">experiences</span>
+            <span class="headline-word">that</span>
+          </span>
+          <span class="hero-line">
+            <span class="headline-word">make</span>
+            <span class="headline-word">complex</span>
+            <span class="headline-word">things</span>
+            <em class="hero-headline-accent">feel simple.</em>
+          </span>
+        </h1>
+
+        <!-- Supporting Content & Actions -->
+        <div class="hero-lower-grid">
+          <div class="hero-copy-col reveal-item reveal-delay-3">
+            <p class="hero-description">
+              Because you cannot understand good design if you do not understand people.
+            </p>
+
+            <div class="hero-cta-group">
+              <a href="#work" class="btn btn-primary">
+                <span>Explore my work</span>
+                <span class="btn-icon" aria-hidden="true">→</span>
+              </a>
+              <a href="mailto:pallavibggowda016@gmail.com" class="btn btn-secondary">
+                <span>Let's connect</span>
+                <span class="btn-icon" aria-hidden="true">↗</span>
+              </a>
+            </div>
+
+            <p id="heroAnchorNote" class="hero-anchor-note" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Bottom Continuous Architectural Marquee Strip -->
+      <div class="hero-marquee-wrap reveal-item reveal-delay-4" aria-label="Skills and Tools">
+        <div class="hero-marquee-track">
+          <div class="hero-marquee-group">
+            <span class="marquee-item">Design Systems</span>
+            <span class="marquee-sep" aria-hidden="true">◆</span>
+            <span class="marquee-item">Figma</span>
+            <span class="marquee-sep" aria-hidden="true">◆</span>
+            <span class="marquee-item">Framer</span>
+            <span class="marquee-sep" aria-hidden="true">◆</span>
+            <span class="marquee-item">Canva</span>
+            <span class="marquee-sep" aria-hidden="true">◆</span>
+            <span class="marquee-item">Figma Motion</span>
+            <span class="marquee-sep" aria-hidden="true">◆</span>
+            <span class="marquee-item">Figma Make</span>
+            <span class="marquee-sep" aria-hidden="true">◆</span>
+            <span class="marquee-item">Product Strategy</span>
+            <span class="marquee-sep" aria-hidden="true">◆</span>
+            <span class="marquee-item">UI/UX Design</span>
+            <span class="marquee-sep" aria-hidden="true">◆</span>
+            <span class="marquee-item">User Research</span>
+            <span class="marquee-sep" aria-hidden="true">◆</span>
+            <span class="marquee-item">Prototyping</span>
+            <span class="marquee-sep" aria-hidden="true">◆</span>
+            <span class="marquee-item">HTML5</span>
+            <span class="marquee-sep" aria-hidden="true">◆</span>
+            <span class="marquee-item">CSS3</span>
+            <span class="marquee-sep" aria-hidden="true">◆</span>
+            <span class="marquee-item">Git</span>
+            <span class="marquee-sep" aria-hidden="true">◆</span>
+          </div>
+          <div class="hero-marquee-group" aria-hidden="true">
+            <span class="marquee-item">Design Systems</span>
+            <span class="marquee-sep">◆</span>
+            <span class="marquee-item">Figma</span>
+            <span class="marquee-sep">◆</span>
+            <span class="marquee-item">Framer</span>
+            <span class="marquee-sep">◆</span>
+            <span class="marquee-item">Canva</span>
+            <span class="marquee-sep">◆</span>
+            <span class="marquee-item">Figma Motion</span>
+            <span class="marquee-sep">◆</span>
+            <span class="marquee-item">Figma Make</span>
+            <span class="marquee-sep">◆</span>
+            <span class="marquee-item">Product Strategy</span>
+            <span class="marquee-sep">◆</span>
+            <span class="marquee-item">UI/UX Design</span>
+            <span class="marquee-sep">◆</span>
+            <span class="marquee-item">User Research</span>
+            <span class="marquee-sep">◆</span>
+            <span class="marquee-item">Prototyping</span>
+            <span class="marquee-sep">◆</span>
+            <span class="marquee-item">HTML5</span>
+            <span class="marquee-sep">◆</span>
+            <span class="marquee-item">CSS3</span>
+            <span class="marquee-sep">◆</span>
+            <span class="marquee-item">Git</span>
+            <span class="marquee-sep">◆</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         SECTION 02: WHAT I DO / EXPERTISE (Sticky-Stacking Card Deck)
+         ================================================================== -->
+    <section id="what-i-do" class="expertise-section" aria-label="What I Do">
+      <div class="container">
+        <div class="expertise-header">
+          <div class="expertise-eyebrow">
+            <svg class="eyebrow-diamond" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <path d="M6 1L11 6L6 11L1 6L6 1Z" stroke="currentColor" stroke-width="1.2" />
+            </svg>
+            <span>WHAT I DO</span>
+          </div>
+          <h2 class="expertise-heading">What I Do<span class="expertise-heading-dot">.</span></h2>
+        </div>
+
+        <div id="expertiseDeck" class="expertise-deck">
+
+          <!-- Card 01 -->
+          <article class="expertise-card expertise-card--01" aria-label="01 Expertise: UX Research">
+            <div class="expertise-card-eyebrow">01 — EXPERTISE</div>
+            <h2 class="expertise-card-title">UX Research</h2>
+            <p class="expertise-card-desc">
+              Uncovering user needs, mental models, and real product friction through structured interviews, heuristic audits, and usability testing.
+            </p>
+            <ul class="expertise-card-tags" aria-label="UX Research skills">
+              <li class="expertise-tag">User Interviews</li>
+              <li class="expertise-tag">Usability Testing</li>
+              <li class="expertise-tag">UX Audits</li>
+              <li class="expertise-tag">Journey Mapping</li>
+            </ul>
+          </article>
+
+          <!-- Card 02 -->
+          <article class="expertise-card expertise-card--02" aria-label="02 Expertise: Interface Design">
+            <div class="expertise-card-eyebrow">02 — EXPERTISE</div>
+            <h2 class="expertise-card-title">Interface Design</h2>
+            <p class="expertise-card-desc">
+              High-fidelity, responsive interfaces and scalable design systems — built to be handed off, not just admired on a Figma canvas.
+            </p>
+            <ul class="expertise-card-tags" aria-label="Interface Design skills">
+              <li class="expertise-tag">Figma</li>
+              <li class="expertise-tag">Auto Layout</li>
+              <li class="expertise-tag">Design Systems</li>
+              <li class="expertise-tag">CSS Grid</li>
+            </ul>
+          </article>
+
+          <!-- Card 03 -->
+          <article class="expertise-card expertise-card--03" aria-label="03 Expertise: Design Thinking">
+            <div class="expertise-card-eyebrow">03 — EXPERTISE</div>
+            <h2 class="expertise-card-title">Design Thinking</h2>
+            <p class="expertise-card-desc">
+              Framing the right problem before solving it — structured ideation, storyboards and exploration that generate better answers.
+            </p>
+            <ul class="expertise-card-tags" aria-label="Design Thinking methods">
+              <li class="expertise-tag">How Might We</li>
+              <li class="expertise-tag">Crazy 8s</li>
+              <li class="expertise-tag">JTBD</li>
+              <li class="expertise-tag">Storyboards</li>
+            </ul>
+          </article>
+
+          <!-- Card 04 -->
+          <article class="expertise-card expertise-card--04" aria-label="04 Expertise: Prototyping &amp; Motion">
+            <div class="expertise-card-eyebrow">04 — EXPERTISE</div>
+            <h2 class="expertise-card-title">Prototyping &amp; Motion</h2>
+            <p class="expertise-card-desc">
+              High-fidelity interactive prototypes, micro-interactions and motion — making flows feel real so ideas can be tested, felt and refined before a line of code.
+            </p>
+            <ul class="expertise-card-tags" aria-label="Prototyping &amp; Motion tools">
+              <li class="expertise-tag">Framer</li>
+              <li class="expertise-tag">Figma</li>
+              <li class="expertise-tag">Micro-Interactions</li>
+              <li class="expertise-tag">Motion</li>
+            </ul>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         SECTION 04: SELECTED WORK / CASE STUDIES (Bento Grid)
+         ================================================================== -->
+    <section id="work" class="work-section" aria-label="Selected Work — Case Studies">
+      <div class="container">
+        <div class="work-header">
+          <div class="work-eyebrow">
+            <svg class="eyebrow-diamond" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <path d="M6 1L11 6L6 11L1 6L6 1Z" stroke="currentColor" stroke-width="1.2" />
+            </svg>
+            <span>SELECTED WORK</span>
+          </div>
+          <h2 class="work-heading">Case Studies<span class="work-heading-dot">.</span></h2>
+        </div>
+
+        <div class="work-bento-grid">
+          <!-- Case Study 01: MediTrack -->
+          <article class="work-bento-card">
+            <a href="#work/meditrack" class="work-card-link" aria-label="MediTrack — Pharmacy Inventory and POS">
+              <div class="work-card-media">
+                <img
+                  src="assets/meditrack-cover.jpg"
+                  alt="MediTrack — Pharmacy Management Experience"
+                  class="work-card-img"
+                  loading="lazy"
+                />
+                <span class="work-card-arrow" aria-hidden="true">↗</span>
+              </div>
+              <div class="work-card-body">
+                <div class="work-card-top">
+                  <h3 class="work-card-title">MediTrack — Pharmacy Inventory &amp; POS</h3>
+                  <span class="work-card-domain">Healthcare</span>
+                </div>
+                <p class="work-card-desc">
+                  Connecting medicine inventory, visual rack mapping, and high-throughput point-of-sale billing into one unified pharmacy workflow.
+                </p>
+                <div class="work-card-meta">UI/UX Designer · Healthcare SaaS &amp; Mobile</div>
+              </div>
+            </a>
+          </article>
+
+          <!-- Case Study 02: DSEdify -->
+          <article class="work-bento-card">
+            <a href="#work/dsedify" class="work-card-link" aria-label="DSEdify — Role-Based Learning Command Center">
+              <div class="work-card-media">
+                <img
+                  src="assets/dsedify-cover.jpg"
+                  alt="DSEdify Command Center — Education Management Platform"
+                  class="work-card-img"
+                  loading="lazy"
+                />
+                <span class="work-card-arrow" aria-hidden="true">↗</span>
+              </div>
+              <div class="work-card-body">
+                <div class="work-card-top">
+                  <h3 class="work-card-title">DSEdify — Role-Based Learning Command Center</h3>
+                  <span class="work-card-domain">EdTech · SaaS</span>
+                </div>
+                <p class="work-card-desc">
+                  Designing role-governed workflows for students, trainers, coordinators, and corporate partners across multi-branch training operations.
+                </p>
+                <div class="work-card-meta">UI/UX Designer · Web &amp; Mobile Platform</div>
+              </div>
+            </a>
+          </article>
+
+          <!-- Case Study 03: DSCRM -->
+          <article class="work-bento-card">
+            <a href="#work/dscrm" class="work-card-link" aria-label="DSCRM — Enterprise CRM Platform">
+              <div class="work-card-media">
+                <img
+                  src="assets/dscrm-cover.jpg"
+                  alt="DSCRM — Enterprise CRM Platform"
+                  class="work-card-img"
+                  loading="lazy"
+                />
+                <span class="work-card-arrow" aria-hidden="true">↗</span>
+              </div>
+              <div class="work-card-body">
+                <div class="work-card-top">
+                  <h3 class="work-card-title">DSCRM — Enterprise CRM Platform</h3>
+                  <span class="work-card-domain">Enterprise CRM</span>
+                </div>
+                <p class="work-card-desc">
+                  Structuring customer relationships, service lines, and multi-stage sales workflows so enterprise teams manage complex accounts without friction.
+                </p>
+                <div class="work-card-meta">UI/UX Designer · Enterprise B2B SaaS</div>
+              </div>
+            </a>
+          </article>
+
+          <!-- Case Study 04: DSJobby -->
+          <article class="work-bento-card">
+            <a href="#work/ds-jobby" class="work-card-link" aria-label="DSJobby — Recruitment and Talent Platform">
+              <div class="work-card-media">
+                <img
+                  src="assets/dsjobby-cover.jpg"
+                  alt="DSJobby — Job Portal and Recruitment Platform"
+                  class="work-card-img"
+                  loading="lazy"
+                />
+                <span class="work-card-arrow" aria-hidden="true">↗</span>
+              </div>
+              <div class="work-card-body">
+                <div class="work-card-top">
+                  <h3 class="work-card-title">DSJobby — Recruitment &amp; Talent Platform</h3>
+                  <span class="work-card-domain">Recruitment</span>
+                </div>
+                <p class="work-card-desc">
+                  Connecting candidates, recruiters, and companies with end-to-end applicant tracking, screening, and interview management.
+                </p>
+                <div class="work-card-meta">UI/UX Designer · B2B &amp; Candidate Experience</div>
+              </div>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         SECTION 05: MY JOURNEY / EXPERIENCE
+         ================================================================== -->
+    <section id="experience" class="experience-section" aria-label="My Journey — Experience">
+      <div class="container">
+        <div class="experience-header">
+          <div class="experience-eyebrow">
+            <svg class="eyebrow-diamond" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <path d="M6 1L11 6L6 11L1 6L6 1Z" stroke="currentColor" stroke-width="1.2" />
+            </svg>
+            <span>MY JOURNEY</span>
+          </div>
+          <h2 class="experience-heading">Experience<span class="experience-heading-dot">.</span></h2>
+        </div>
+
+        <div class="experience-list">
+          <!-- Experience 01: Full-time UI/UX Designer -->
+          <article class="experience-row experience-row--current" aria-label="UI/UX Designer at Dyashin Technosoft">
+            <div class="experience-company">
+              Dyashin Technosoft
+              <span class="experience-company-sub">1 Year · Full-time</span>
+            </div>
+
+            <div class="experience-main">
+              <h3 class="experience-role">UI/UX Designer</h3>
+              <p class="experience-desc">
+                Designed user experiences and visual interfaces across four core software products spanning recruitment, learning management, pharmacy SaaS, and enterprise CRM — owning requirement analysis, user flows, design systems, and developer handoff.
+              </p>
+              <div class="experience-chips" aria-label="Related case studies">
+                <a href="#work/dsedify" class="experience-chip">Case Study: DSEdify <span aria-hidden="true">↗</span></a>
+                <a href="#work/ds-jobby" class="experience-chip">Case Study: DSJobby <span aria-hidden="true">↗</span></a>
+                <a href="#work/meditrack" class="experience-chip">Case Study: MediTrack <span aria-hidden="true">↗</span></a>
+                <a href="#work/dscrm" class="experience-chip">Case Study: DSCRM <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+
+            <div class="experience-period">SEP 2025 — AUG 2026</div>
+          </article>
+
+          <!-- Experience 02: UI/UX Design Intern -->
+          <article class="experience-row" aria-label="UI/UX Design Intern at Dyashin Technosoft">
+            <div class="experience-company">
+              Dyashin Technosoft
+              <span class="experience-company-sub">6 Months · Internship</span>
+            </div>
+
+            <div class="experience-main">
+              <h3 class="experience-role">UI/UX Design Intern</h3>
+              <p class="experience-desc">
+                Supported UX and UI design across enterprise software products — assisting with requirement analysis, user-flow mapping, wireframes, complex multi-step workflows, responsive layouts, and reusable Figma components alongside design and engineering teams.
+              </p>
+            </div>
+
+            <div class="experience-period">FEB 2025 — SEP 2025</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================================================================
+         SECTION 06: GET IN TOUCH
+         ================================================================== -->
+    <section id="contact" class="contact-section" aria-label="Get in Touch">
+      <div class="container contact-inner">
+        <div class="contact-eyebrow">
+          <svg class="eyebrow-diamond" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+            <path d="M6 1L11 6L6 11L1 6L6 1Z" stroke="currentColor" stroke-width="1.2" />
+          </svg>
+          <span>GET IN TOUCH</span>
+        </div>
+
+        <h2 class="contact-heading">
+          Let's build<br />something<span class="contact-heading-dot">.</span>
+        </h2>
+
+        <p class="contact-subtitle">
+          Open to freelance projects, full-time roles, and meaningful product collaborations.
+        </p>
+
+        <a href="mailto:pallavibggowda016@gmail.com" class="contact-email">
+          pallavibggowda016@gmail.com
+        </a>
+
+        <div class="contact-socials" aria-label="Profile links">
+          <a href="https://www.linkedin.com/in/pallavi-bg/" target="_blank" rel="noopener noreferrer" class="contact-social-link">
+            <span>LinkedIn</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a href="assets/Pallavi_BG_Resume.pdf" download="Pallavi_BG_Resume.pdf" class="contact-social-link">
+            <span>Resume</span>
+            <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Minimal Editorial Footer -->
+    <footer class="site-footer" aria-label="Site Footer">
+      <div class="container footer-inner">
+        <div class="footer-copy">
+          <span class="footer-dot" aria-hidden="true">✦</span>
+          <span>2026 Pallavi B G</span>
+        </div>
+        <div class="footer-right">
+          <span class="footer-role">UI/UX &amp; Product Designer</span>
+          <a href="#hero" class="back-to-top-btn" aria-label="Back to top" title="Back to top">↑</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Preserved Image Lightbox Modal (used by preserved case study routes) -->
+  <div id="imageLightboxModal" class="hidden" role="dialog" aria-modal="true" aria-label="Enlarged screenshot preview">
+    <div>
+      <div>
+        <h3 id="lightboxTitle"></h3>
+        <button id="closeLightboxBtn" type="button" aria-label="Close image preview">×</button>
+      </div>
+      <div>
+        <img id="lightboxImg" src="" alt="" />
+      </div>
+      <div>
+        <span id="lightboxCaption"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="scripts/main.js"></script>
+  <script src="scripts/meditrack-case-study.js"></script>
+  <script src="scripts/case-studies.js"></script>
+</body>
 </html>

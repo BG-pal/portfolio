@@ -1,0 +1,953 @@
+/* ==========================================================================
+   HOW I DESIGN — INTERACTIVE 3D PAGE-FLIP DESIGN JOURNAL
+   Strictly uses editorial portfolio palette & typography tokens.
+   ========================================================================== */
+
+.how-i-design-section {
+  position: relative;
+  z-index: 1;
+  border-top: 1px solid var(--color-border);
+  padding-top: clamp(4.5rem, 8vw, 7rem);
+  padding-bottom: clamp(4.5rem, 8vw, 7.5rem);
+  scroll-margin-top: 5.5rem;
+}
+
+.how-i-design-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  margin-bottom: clamp(2.25rem, 4.5vw, 3.75rem);
+}
+
+.how-i-design-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-family: var(--font-sans);
+  font-size: clamp(0.6875rem, 1.05vw, 0.78125rem);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.how-i-design-heading {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.5rem, 5.2vw, 4.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.024em;
+  color: var(--color-text-primary);
+}
+
+.how-i-design-dot {
+  color: var(--color-accent);
+}
+
+.how-i-design-subtitle {
+  font-family: var(--font-sans);
+  font-size: clamp(0.96875rem, 1.2vw, 1.0625rem);
+  font-weight: 400;
+  line-height: 1.68;
+  color: var(--color-text-secondary);
+  max-width: 58ch;
+}
+
+.how-i-design-hint {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  opacity: 0.8;
+}
+
+/* Centered Single-Column Book Showcase Layout */
+.design-process-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+/* ==========================================================================
+   3D BOOK STAGE & SPREAD GEOMETRY
+   ========================================================================== */
+
+.book-container {
+  min-width: 0;
+  width: 100%;
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* Minimal Centered Pagination Controls Beneath Book */
+.book-pager {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.375rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  box-shadow: 0 4px 14px rgba(37, 35, 33, 0.05);
+}
+
+.book-pager-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  background: transparent;
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    background-color 0.22s var(--ease-editorial),
+    border-color 0.22s var(--ease-editorial),
+    color 0.22s var(--ease-editorial),
+    opacity 0.22s ease;
+}
+
+.book-pager-btn--next {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #FBF9F5;
+}
+
+.book-pager-btn:hover:not(:disabled) {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.book-pager-btn--next:hover:not(:disabled) {
+  background: var(--color-text-primary);
+  border-color: var(--color-text-primary);
+  color: var(--color-surface);
+}
+
+.book-pager-btn:disabled {
+  opacity: 0.32;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.book-pager-status {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  min-width: 108px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.book-wrapper {
+  perspective: 1850px;
+  perspective-origin: 50% 48%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 1rem 0 0.75rem;
+  outline: none;
+}
+
+.book-wrapper:focus-visible .book {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 6px;
+}
+
+.book {
+  position: relative;
+  width: min(300px, calc(100vw - 36px));
+  height: clamp(445px, 68vh, 495px);
+  transform-style: preserve-3d;
+  transition: transform 0.92s cubic-bezier(0.32, 0.08, 0.22, 1);
+}
+
+@media (min-width: 768px) {
+  .book {
+    width: 344px;
+    height: 542px;
+  }
+  .book.is-open {
+    transform: translateX(50%) !important;
+  }
+  .book.is-back-closed {
+    transform: translateX(100%) !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .book {
+    width: 392px;
+    height: 576px;
+  }
+}
+
+/* Closed Volume Shadow & Border (Front & Back Closed States) */
+.book.is-closed {
+  transform: translateX(0);
+  border-radius: 4px 10px 10px 4px;
+  box-shadow:
+    0 22px 42px -12px rgba(37, 35, 33, 0.16),
+    0 6px 14px -4px rgba(37, 35, 33, 0.08);
+}
+
+.book.is-closed .page,
+.book.is-back-closed .page {
+  box-shadow: inset 0 0 0 1px var(--color-border);
+}
+
+/* Realistic Stacked Fore-Edge Pages on Closed Book (Right on Front, Left on Back) */
+.book.is-closed::after,
+.book.is-back-closed::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  width: 10px;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  background: repeating-linear-gradient(
+    90deg,
+    var(--color-surface) 0px,
+    var(--color-border) 1px,
+    var(--color-surface) 2px,
+    var(--color-bg) 3px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.book.is-closed::after {
+  right: -10px;
+  border-radius: 0 3px 3px 0;
+  border-right: 1px solid var(--color-border);
+  box-shadow: 2px 3px 6px rgba(37, 35, 33, 0.08);
+}
+
+.book.is-back-closed::after {
+  left: calc(-100% - 10px);
+  border-radius: 3px 0 0 3px;
+  border-left: 1px solid var(--color-border);
+  box-shadow: -2px 3px 6px rgba(37, 35, 33, 0.08);
+}
+
+.book.is-open::after {
+  display: none;
+}
+
+/* Spine Hinge Strip */
+.book::before {
+  content: '';
+  position: absolute;
+  left: -4px;
+  top: 0;
+  width: 8px;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    rgba(37, 35, 33, 0.16) 0%,
+    var(--color-border) 50%,
+    rgba(37, 35, 33, 0.16) 100%
+  );
+  z-index: 30;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.book.is-closed::before {
+  left: -6px;
+  width: 10px;
+  border-radius: 4px 0 0 4px;
+  background: linear-gradient(
+    90deg,
+    rgba(37, 35, 33, 0.18) 0%,
+    var(--color-bg) 70%,
+    rgba(37, 35, 33, 0.1) 100%
+  );
+  box-shadow: -2px 4px 10px rgba(37, 35, 33, 0.1);
+}
+
+.book.is-back-closed::before {
+  left: -4px;
+  width: 10px;
+  border-radius: 0 4px 4px 0;
+  background: linear-gradient(
+    90deg,
+    rgba(37, 35, 33, 0.1) 0%,
+    var(--color-bg) 30%,
+    rgba(37, 35, 33, 0.18) 100%
+  );
+  box-shadow: 2px 4px 10px rgba(37, 35, 33, 0.1);
+}
+
+/* Flippable Leaf (Original Smooth 3D Turn) */
+.page {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform-origin: left center;
+  transition: transform 0.85s cubic-bezier(0.25, 1, 0.5, 1);
+  border-radius: 3px 9px 9px 3px;
+  cursor: pointer;
+  box-shadow:
+    0 20px 38px -10px rgba(37, 35, 33, 0.15),
+    0 6px 14px -4px rgba(37, 35, 33, 0.08),
+    inset 0 0 0 1px var(--color-border);
+}
+
+.page.flipped {
+  transform: rotateY(-180deg);
+}
+
+/* Paper Page Faces */
+.page-face {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 3px 9px 9px 3px;
+  overflow: hidden;
+  padding: 24px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-text-primary);
+  transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease;
+}
+
+.page-front {
+  background: var(--color-surface);
+  z-index: 2;
+  box-shadow: inset 18px 0 22px -14px rgba(37, 35, 33, 0.12);
+}
+
+.page-back {
+  background: var(--color-surface);
+  transform: rotateY(180deg);
+  z-index: 1;
+  border-radius: 9px 3px 3px 9px;
+  box-shadow: inset -18px 0 22px -14px rgba(37, 35, 33, 0.12);
+}
+
+/* Journal Covers (Matching Portfolio Warm Ivory & Charcoal/Accent) */
+.book-cover-front {
+  background: linear-gradient(145deg, var(--color-surface) 0%, #EFEAE2 100%);
+  border: 1.5px solid var(--color-border);
+  position: relative;
+  box-shadow:
+    inset 0 0 0 1px rgba(124, 58, 237, 0.1),
+    inset 16px 0 22px -12px rgba(37, 35, 33, 0.12);
+}
+
+.book-cover-back {
+  background: linear-gradient(215deg, var(--color-surface) 0%, #EFEAE2 100%);
+  border: 1.5px solid var(--color-border);
+  text-align: center;
+  box-shadow:
+    inset 0 0 0 1px rgba(124, 58, 237, 0.1),
+    inset -16px 0 22px -12px rgba(37, 35, 33, 0.12);
+}
+
+.cover-inset-frame {
+  position: absolute;
+  inset: 9px;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  pointer-events: none;
+  opacity: 0.75;
+}
+
+/* ==========================================================================
+   COVER & INNER PAGE CONTENT TYPOGRAPHY
+   ========================================================================== */
+
+.cover-top-meta,
+.cover-bottom-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-sans);
+  font-size: 0.5625rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  position: relative;
+  z-index: 2;
+}
+
+.cover-top-meta {
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.cover-bottom-meta {
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+}
+
+.cover-vol {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  color: var(--color-accent);
+}
+
+.cover-vol-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+  display: inline-block;
+}
+
+.cover-meta-right {
+  color: var(--color-text-secondary);
+}
+
+.cover-center-block {
+  text-align: center;
+  margin: auto 0;
+  padding: 1rem 0;
+  position: relative;
+  z-index: 2;
+}
+
+.cover-emblem {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  color: var(--color-accent);
+  box-shadow: 0 2px 8px rgba(37, 35, 33, 0.05);
+}
+
+.cover-emblem::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid rgba(124, 58, 237, 0.28);
+}
+
+.cover-emblem svg {
+  width: 20px;
+  height: 20px;
+}
+
+.cover-author {
+  font-family: var(--font-sans);
+  font-size: 0.5625rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  margin-bottom: 0.5rem;
+}
+
+.cover-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.75rem, 2.5vw, 2.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  color: var(--color-text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.cover-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0.75rem 0;
+}
+
+.cover-ornament-line {
+  width: 38px;
+  height: 1px;
+  background-color: var(--color-border);
+}
+
+.cover-ornament-diamond {
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  border: 1px solid var(--color-accent);
+  background-color: var(--color-accent-soft);
+}
+
+.cover-discipline {
+  font-family: var(--font-sans);
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.cover-quote {
+  margin: 1rem auto 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-border);
+  max-width: 235px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--color-text-secondary);
+}
+
+.cover-open-btn {
+  border: none;
+  background: transparent;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: 0.5625rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  cursor: pointer;
+}
+
+.cover-open-btn:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Inner Page Elements */
+.journal-page-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 0.625rem;
+  border-bottom: 1px solid var(--color-border);
+  flex-shrink: 0;
+}
+
+.journal-step-tag {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--color-accent);
+  text-transform: uppercase;
+}
+
+.journal-step-name {
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--color-text-primary);
+  text-transform: uppercase;
+}
+
+.journal-page-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 0.5rem 0;
+  margin: auto 0;
+}
+
+.journal-quote {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.1875rem, 1.55vw, 1.425rem);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: var(--color-text-primary);
+}
+
+.journal-desc {
+  font-family: var(--font-sans);
+  font-size: clamp(0.75rem, 0.9vw, 0.8125rem);
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
+.journal-focus-label {
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-primary);
+  margin-top: 0.125rem;
+}
+
+.journal-points {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  font-family: var(--font-sans);
+  font-size: 0.735rem;
+  line-height: 1.38;
+  color: var(--color-text-primary);
+}
+
+.journal-points li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+}
+
+.journal-points li::before {
+  content: '•';
+  color: var(--color-accent);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.journal-flow-pill {
+  margin-top: 0.2rem;
+  padding: 0.5rem 0.625rem;
+  border-radius: 8px;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  font-family: var(--font-sans);
+  font-size: 0.575rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.35;
+  text-align: center;
+  color: var(--color-accent);
+}
+
+.journal-state-pill {
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  background-color: var(--color-accent-soft);
+  border: 1px solid var(--color-accent);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.journal-state-label {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--color-accent);
+}
+
+.journal-state-badge {
+  padding: 0.25rem 0.625rem;
+  border-radius: 5px;
+  background-color: var(--color-accent);
+  color: #FBF9F5;
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.journal-sequence-box {
+  padding: 0.75rem;
+  border-radius: 10px;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem 0.45rem;
+  font-family: var(--font-sans);
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--color-accent);
+}
+
+.journal-sequence-arrow {
+  color: var(--color-text-secondary);
+  opacity: 0.65;
+}
+
+.journal-sequence-current {
+  font-weight: 700;
+  color: var(--color-text-primary);
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.journal-signature {
+  text-align: center;
+  padding-top: 0.625rem;
+  border-top: 1px solid var(--color-border);
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.journal-page-footer {
+  text-align: right;
+  padding-top: 0.5rem;
+  border-top: 1px solid rgba(222, 216, 208, 0.55);
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--color-text-secondary);
+  flex-shrink: 0;
+}
+
+/* Back Cover Elements */
+.back-cover-emblem {
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 0.75rem;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-accent);
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+}
+
+.back-cover-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.back-cover-bar {
+  width: 48px;
+  height: 2px;
+  background-color: var(--color-accent);
+  margin: 0.625rem auto;
+}
+
+.back-cover-quote {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.9375rem;
+  line-height: 1.48;
+  color: var(--color-text-primary);
+  max-width: 255px;
+  margin: 0 auto 0.625rem;
+}
+
+.back-cover-process {
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  font-style: italic;
+  letter-spacing: 0.03em;
+  color: var(--color-text-secondary);
+  margin: 0 auto 0.875rem;
+  max-width: 265px;
+}
+
+.back-cover-author {
+  font-family: var(--font-sans);
+  font-size: 0.5875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: 0.25rem;
+}
+
+.back-cover-tagline {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+}
+
+/* ==========================================================================
+   MOBILE JOURNAL VIEW (<= 767px)
+   Clean single-leaf view with swipe & step controls, zero clipping.
+   ========================================================================== */
+@media (max-width: 767px) {
+  .book-wrapper {
+    perspective: none;
+    max-width: 420px;
+    margin-inline: auto;
+    padding: 0;
+  }
+
+  .book {
+    width: 100% !important;
+    max-width: 420px !important;
+    min-height: 460px;
+    height: auto !important;
+    transform: none !important;
+    border-radius: 12px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    box-shadow:
+      0 18px 36px -12px rgba(37, 35, 33, 0.14),
+      0 6px 14px -4px rgba(37, 35, 33, 0.08);
+    overflow: hidden;
+  }
+
+  .book.is-closed,
+  .book.is-open {
+    transform: none !important;
+    border-radius: 12px;
+  }
+
+  .book::after,
+  .book.is-closed::after {
+    display: none !important;
+  }
+
+  .book::before,
+  .book.is-closed::before {
+    left: 0;
+    width: 6px;
+    border-radius: 12px 0 0 12px;
+    background: linear-gradient(90deg, rgba(124, 58, 237, 0.35) 0%, rgba(124, 58, 237, 0.08) 100%);
+    box-shadow: none;
+  }
+
+  .book .page {
+    position: static !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 460px;
+    transform: none !important;
+    box-shadow: none !important;
+    border-radius: 12px;
+    cursor: pointer;
+    display: none;
+  }
+
+  .book[data-active-stage="0"] .page:nth-child(1),
+  .book[data-active-stage="1"] .page:nth-child(1),
+  .book[data-active-stage="2"] .page:nth-child(2),
+  .book[data-active-stage="3"] .page:nth-child(2),
+  .book[data-active-stage="4"] .page:nth-child(3),
+  .book[data-active-stage="5"] .page:nth-child(3),
+  .book[data-active-stage="6"] .page:nth-child(4),
+  .book[data-active-stage="7"] .page:nth-child(4),
+  .book:not([data-active-stage]) .page:nth-child(1) {
+    display: block !important;
+  }
+
+  .book .page-face {
+    position: relative !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 460px;
+    transform: none !important;
+    border: none !important;
+    border-radius: 12px;
+    padding: 22px 20px !important;
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: none !important;
+  }
+
+  .book[data-active-stage="0"] [data-stage="0"],
+  .book[data-active-stage="1"] [data-stage="1"],
+  .book[data-active-stage="2"] [data-stage="2"],
+  .book[data-active-stage="3"] [data-stage="3"],
+  .book[data-active-stage="4"] [data-stage="4"],
+  .book[data-active-stage="5"] [data-stage="5"],
+  .book[data-active-stage="6"] [data-stage="6"],
+  .book[data-active-stage="7"] [data-stage="7"],
+  .book:not([data-active-stage]) [data-stage="0"] {
+    display: flex !important;
+  }
+}
+
+/* ==========================================================================
+   DARK THEME ADJUSTMENTS (Strictly Portfolio Dark Tokens)
+   ========================================================================== */
+[data-theme="dark"] .book-cover-front {
+  background: linear-gradient(145deg, #2E2B29 0%, #252321 100%);
+}
+
+[data-theme="dark"] .book-cover-back {
+  background: linear-gradient(215deg, #2E2B29 0%, #252321 100%);
+}
+
+[data-theme="dark"] .page-face,
+[data-theme="dark"] .page-front,
+[data-theme="dark"] .page-back {
+  background-color: #2B2926;
+}
+
+[data-theme="dark"] .book.is-closed,
+[data-theme="dark"] .page {
+  box-shadow:
+    0 24px 44px -12px rgba(0, 0, 0, 0.55),
+    0 8px 18px -4px rgba(0, 0, 0, 0.35),
+    inset 0 0 0 1px var(--color-border);
+}
+
+[data-theme="dark"] .page-front {
+  box-shadow: inset 18px 0 22px -12px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="dark"] .page-back {
+  box-shadow: inset -18px 0 22px -12px rgba(0, 0, 0, 0.35);
+}
+
+/* ==========================================================================
+   REDUCED MOTION SUPPORT
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .book,
+  .page {
+    transition: opacity 0.2s ease !important;
+  }
+  .page.flipped {
+    transform: none !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+}

@@ -153,7 +153,17 @@
   .expertise-card--04 { --stack-offset: 48px; }
 }
 
-@media (max-height: 680px) {
+@media (max-height: 760px) {
+  .expertise-card {
+    padding: clamp(1.5rem, 3vw, 2.35rem) clamp(1.5rem, 4vw, 3rem);
+  }
+  .expertise-card--01 { --stack-offset: 10px; }
+  .expertise-card--02 { --stack-offset: 22px; }
+  .expertise-card--03 { --stack-offset: 34px; }
+  .expertise-card--04 { --stack-offset: 46px; }
+}
+
+@media (max-height: 480px) {
   .expertise-card {
     position: relative;
     top: 0;

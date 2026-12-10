@@ -426,7 +426,7 @@ function initExpertiseStack() {
 
   function updateStack() {
     ticking = false;
-    if (window.innerHeight <= 680) {
+    if (window.innerHeight <= 480) {
       cards.forEach((card) => {
         card.style.transform = '';
         card.style.opacity = '';

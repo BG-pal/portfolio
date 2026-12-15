@@ -5278,7 +5278,7 @@ function renderCaseStudy(project) {
 
   // Custom dedicated case study for DSEdify Command Center
   if (project.id === 'dsedify') {
-    renderDSEdifyCaseStudy(project, container);
+    if (typeof window.renderDSEdifyEditorialCaseStudy === 'function') { window.renderDSEdifyEditorialCaseStudy(project, container); return; } renderDSEdifyCaseStudy(project, container);
     return;
   }
 

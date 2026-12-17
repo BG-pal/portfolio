@@ -1,117 +1,1114 @@
 /* ==========================================================================
-   DSEDIFY CASE STUDY — COMING SOON STATE (Matches DSJobby Editorial Placeholder)
-   Unfilled wireframe illustration + portfolio design tokens (light & dark).
+   DSEDIFY EDITORIAL UX/UI CASE STUDY (SECTIONS 01–09)
+   Matches reference editorial storytelling: generous whitespace, large screens,
+   alternating 2-column visual + explanation pairs, minimal borders, zero
+   dashboard/card bloat. Strictly uses portfolio tokens.
    ========================================================================== */
 
-.ds-soon-wrap {
+.ds-editorial {
   display: flex;
   flex-direction: column;
   gap: 0;
-  padding-bottom: clamp(3rem, 6vw, 4.5rem);
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+  color: var(--color-text-primary);
+  min-width: 0;
 }
 
-.ds-soon-topbar {
+.ds-editorial * {
+  min-width: 0;
+}
+
+/* Keep sections reliably visible across all scroll speeds & deep-links */
+.ds-rev {
+  opacity: 1;
+  transform: none;
+  transition: opacity 420ms var(--ease-editorial), transform 420ms var(--ease-editorial);
+}
+
+.ds-rev.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-rev {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   TOP NAVIGATION & SECTION SPACING
+   ========================================================================== */
+.ds-nav-bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  padding-bottom: 1.5rem;
-  margin-bottom: clamp(2rem, 4vw, 3rem);
+  gap: 0.65rem 1rem;
+  padding-bottom: 1rem;
+  margin-bottom: clamp(1.25rem, 2.5vw, 2rem);
   border-bottom: 1px solid var(--color-border);
 }
 
-.ds-soon-pill-btn {
+.ds-back-pill {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.5rem;
   text-decoration: none;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  padding: 0.55rem 1.05rem;
-  border-radius: 999px;
-  border: 1px solid var(--color-border);
-  background-color: var(--color-surface);
-  color: var(--color-text-primary);
-  transition: border-color var(--duration-fast) ease, color var(--duration-fast) ease;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--color-text-secondary);
+  transition: color var(--duration-fast) ease;
 }
 
-.ds-soon-pill-btn:hover {
-  border-color: var(--color-accent);
+.ds-back-pill:hover {
   color: var(--color-accent);
 }
 
-.ds-soon-pill-btn--cta {
-  padding: 0.75rem 1.5rem;
-  background-color: var(--color-bg);
+.ds-back-pill svg {
+  width: 15px;
+  height: 15px;
 }
 
-.ds-soon-pill-btn svg {
-  width: 16px;
-  height: 16px;
-  flex-shrink: 0;
-}
-
-.ds-soon-index {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.75rem;
-  letter-spacing: 0.1em;
+.ds-nav-index {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--color-text-secondary);
 }
 
-.ds-soon-card {
-  padding: clamp(3.5rem, 6vw, 5rem) 1.5rem;
-  margin-bottom: clamp(3rem, 5vw, 4rem);
-  border-radius: 1.5rem;
-  border: 1px solid var(--color-border);
-  background-color: var(--color-surface);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
+.ds-sec {
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+  border-top: 1px solid var(--color-border);
+  scroll-margin-top: 5.5rem;
 }
 
-.ds-soon-illustration {
-  margin-bottom: 2rem;
-  color: var(--color-text-primary);
+.ds-sec--cover {
+  border-top: none;
+  padding-top: 0;
+  padding-bottom: clamp(2.25rem, 4.2vw, 3.25rem);
 }
 
-.ds-soon-illustration svg {
-  width: clamp(12rem, 22vw, 14rem);
-  height: auto;
-  display: block;
-  margin-inline: auto;
-}
-
-.ds-soon-eyebrow {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+.ds-eyebrow {
+  font-family: var(--font-sans);
   font-size: 0.6875rem;
-  letter-spacing: 0.18em;
+  font-weight: 600;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--color-accent);
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.875rem;
 }
 
-.ds-soon-title {
+.ds-h1 {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: clamp(1.875rem, 4.2vw, 3rem);
-  line-height: 1.1;
+  font-size: clamp(2.1rem, 4.2vw, 3.6rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: var(--color-text-primary);
+  margin-bottom: 0.85rem;
+  width: 100%;
+  max-width: none;
+  overflow-wrap: break-word;
+}
+
+.ds-h2 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2rem, 3.8vw, 3.15rem);
+  line-height: 1.08;
   letter-spacing: -0.02em;
   color: var(--color-text-primary);
   margin-bottom: 1rem;
 }
 
-.ds-soon-desc {
+.ds-h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  color: var(--color-text-primary);
+  margin-bottom: 0.75rem;
+}
+
+.ds-p {
   font-family: var(--font-sans);
-  font-size: clamp(0.875rem, 1.15vw, 1rem);
-  line-height: 1.65;
+  font-size: clamp(0.95rem, 1.12vw, 1.04rem);
+  line-height: 1.72;
   color: var(--color-text-secondary);
-  max-width: 36rem;
-  margin-bottom: 2rem;
+}
+
+.ds-p + .ds-p {
+  margin-top: 0.85rem;
+}
+
+.ds-p strong {
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   01 — PROJECT COVER (Minimal Editorial + Unboxed Metadata + Large Visual)
+   ========================================================================== */
+.ds-cover-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.ds-brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.ds-figma-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  text-decoration: none;
+  padding: 0.48rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  transition: border-color var(--duration-fast) ease, color var(--duration-fast) ease;
+}
+
+.ds-figma-cta:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.ds-meta-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--color-border);
+  text-underline-offset: 3px;
+  transition: color var(--duration-fast) ease, text-decoration-color var(--duration-fast) ease;
+}
+
+.ds-meta-link:hover {
+  color: var(--color-accent);
+  text-decoration-color: var(--color-accent);
+}
+
+.ds-brand-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: #3870E9;
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.ds-brand-name {
+  font-family: var(--font-sans);
+  font-size: 0.84375rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--color-text-primary);
+}
+
+.ds-cover-sub {
+  font-family: var(--font-sans);
+  font-size: clamp(0.95rem, 1.18vw, 1.08rem);
+  line-height: 1.62;
+  color: var(--color-text-secondary);
+  width: 100%;
+  max-width: none;
+  margin-bottom: 1.75rem;
+}
+
+/* Clean unboxed 5-column metadata strip matching MediTrack metadata bar */
+.ds-meta-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem 1.5rem;
+  padding-block: 1rem;
+  border-top: 1px solid var(--color-border);
+  margin-bottom: 0;
+}
+
+@media (min-width: 640px) {
+  .ds-meta-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .ds-meta-row {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.ds-meta-k {
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  margin-bottom: 0.3rem;
+}
+
+.ds-meta-v {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+/* Fitted Hero Canvas (hugs image aspect ratio neatly within laptop viewport) */
+.ds-hero-canvas {
+  width: fit-content;
+  max-width: min(100%, 740px);
+  margin-inline: auto;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  background: #F5F5FA;
+  box-shadow: 0 22px 48px -28px var(--shadow-color);
+  cursor: zoom-in;
+}
+
+.ds-hero-canvas img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: clamp(210px, 46vh, 430px);
+  display: block;
+}
+
+.ds-caption {
+  width: 100%;
+  max-width: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.65rem;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+}
+
+/* ==========================================================================
+   02 & 03 — OVERVIEW & CHALLENGE VISUAL FLOW (NO HEAVY CARDS)
+   ========================================================================== */
+.ds-two-col-prose {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem clamp(2.5rem, 6vw, 5rem);
+  align-items: start;
+}
+
+@media (min-width: 860px) {
+  .ds-two-col-prose {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+/* Editorial Dark Context Contrast Block (Reference Video Signature) */
+.ds-contrast-stage {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  border-radius: 18px;
+  background: #141518;
+  color: #F5F1EB;
+  padding: clamp(1.75rem, 4vw, 3.25rem);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ds-contrast-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.75rem 3rem;
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .ds-contrast-grid {
+    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  }
+}
+
+.ds-contrast-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.65rem, 2.8vw, 2.35rem);
+  line-height: 1.12;
+  color: #FFFFFF;
+  margin-bottom: 0.85rem;
+}
+
+.ds-contrast-copy {
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.68;
+  color: rgba(245, 241, 235, 0.76);
+}
+
+/* Visual Challenge Lifecycle Chain */
+.ds-chain {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.ds-chain-row {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 0.25rem 0.75rem;
+  align-items: center;
+  padding-block: 0.65rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@media (min-width: 600px) {
+  .ds-chain-row {
+    grid-template-columns: 32px minmax(0, 1fr) auto;
+    gap: 0.85rem;
+  }
+}
+
+.ds-chain-row:last-child {
+  border-bottom: none;
+}
+
+.ds-chain-num {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #93C5FD;
+}
+
+.ds-chain-text {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: #FFFFFF;
+}
+
+.ds-chain-team {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(245, 241, 235, 0.56);
+}
+
+/* ==========================================================================
+   04 — SIX LOGINS SIMPLE RULED OVERVIEW (NO 6 LARGE CARDS)
+   ========================================================================== */
+.ds-role-ledger {
+  margin-top: clamp(1.75rem, 3.5vw, 2.5rem);
+  border-top: 1px solid var(--color-border);
+}
+
+.ds-role-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.45rem 2rem;
+  padding-block: 1.15rem;
+  border-bottom: 1px solid var(--color-border);
+  align-items: baseline;
+}
+
+@media (min-width: 820px) {
+  .ds-role-line {
+    grid-template-columns: 112px 196px minmax(0, 1.3fr) minmax(0, 1fr);
+  }
+}
+
+.ds-role-idx {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+.ds-role-title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.ds-role-scope {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--color-text-secondary);
+}
+
+.ds-role-mods {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--color-text-primary);
+  opacity: 0.85;
+}
+
+.ds-boundary-note {
+  margin-top: 1.25rem;
+  font-family: var(--font-sans);
+  font-size: 0.8375rem;
+  color: var(--color-text-secondary);
+  padding-left: 1rem;
+  border-left: 2px solid var(--color-accent);
+}
+
+/* ==========================================================================
+   05 & 06 & 07 — ALTERNATING IMAGE + EXPLANATION COMPOSITIONS
+   ========================================================================== */
+.ds-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.75rem, 4vw, 3.5rem);
+  align-items: center;
+}
+
+.ds-pair + .ds-pair {
+  margin-top: clamp(3.5rem, 7vw, 6rem);
+  padding-top: clamp(3rem, 6vw, 5rem);
+  border-top: 1px solid var(--color-border);
+}
+
+@media (min-width: 980px) {
+  .ds-pair {
+    grid-template-columns: minmax(0, 1.28fr) minmax(0, 0.72fr);
+  }
+  .ds-pair--wide-copy {
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+  }
+  /* Reverse alternating layout: Copy Left, Screen Right on Desktop */
+  .ds-pair--reverse {
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  }
+  .ds-pair--reverse .ds-pair-media {
+    order: 2;
+  }
+  .ds-pair--reverse .ds-pair-copy {
+    order: 1;
+  }
+}
+
+.ds-pair-media {
+  position: relative;
+}
+
+.ds-frame {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  background: #F5F5FA;
+  box-shadow: 0 18px 40px -26px var(--shadow-color);
+}
+
+.ds-frame--zoom {
+  cursor: zoom-in;
+}
+
+.ds-frame img,
+.ds-frame video {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: clamp(200px, 44vh, 410px);
+  display: block;
+}
+
+/* Fitted Laptop Viewport Wrapper for Tall Vertical Screens */
+.ds-frame--scroll {
+  width: 100%;
+  max-height: clamp(230px, 48vh, 430px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.ds-frame--scroll img {
+  width: 100%;
+  max-height: none;
+  height: auto;
+}
+
+.ds-media-unit {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.ds-frame-hint {
+  margin-top: 0.45rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  color: var(--color-text-secondary);
+}
+
+.ds-frame-hint--on-dark {
+  color: rgba(245, 241, 235, 0.72);
+  text-align: right;
+}
+
+.ds-sys-right {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ds-frame-stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .ds-frame-stack--2col {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.ds-pair-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.ds-tag-line {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.ds-bullets {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 0.35rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.ds-bullets li {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.58;
+  color: var(--color-text-secondary);
+  padding-left: 1rem;
+  position: relative;
+}
+
+.ds-bullets li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--color-accent);
+}
+
+.ds-bullets li strong {
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+
+/* Inline Cue Links for Interactive Video Frame Inspection */
+.ds-cue-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.5rem;
+}
+
+.ds-cue-btn {
+  padding: 0.35rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: transparent;
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color var(--duration-fast) ease, color var(--duration-fast) ease, background-color var(--duration-fast) ease;
+}
+
+.ds-cue-btn:hover,
+.ds-cue-btn.is-active {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  background: var(--color-accent-soft);
+}
+
+/* Honest Unavailable Figma Screen Placeholder (Never fabricates fake UI) */
+.ds-missing-frame {
+  border-radius: 16px;
+  border: 1.5px dashed var(--color-border);
+  background: var(--color-surface);
+  padding: clamp(1.75rem, 3.5vw, 2.75rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 290px;
+}
+
+.ds-missing-pill {
+  align-self: flex-start;
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.ds-missing-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.ds-missing-text {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+/* ==========================================================================
+   07 — KEY DESIGN DECISIONS (EDITORIAL SPLIT ITEMS)
+   ========================================================================== */
+.ds-decision-block {
+  margin-top: 0.25rem;
+}
+
+.ds-decision-pair-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 0.4rem;
+}
+
+.ds-decision-point-label {
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: 0.15rem;
+}
+
+/* ==========================================================================
+   08 — REFERENCE-INSPIRED DESIGN SYSTEM BANNER (DARK CARD + TILTED TOKEN SHEETS)
+   Matches reference visual structure using verified DSEdify tokens only.
+   ========================================================================== */
+.ds-system-intro {
+  font-family: var(--font-sans);
+  font-size: clamp(0.875rem, 1.05vw, 0.96875rem);
+  line-height: 1.55;
+  color: var(--color-text-secondary);
+  width: 100%;
+  max-width: none;
+  margin-bottom: 1.15rem;
+}
+
+.ds-system-banner {
+  border-radius: 22px;
+  background: #1C1D21;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: clamp(1.25rem, 2.8vw, 2.15rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem clamp(1.5rem, 3vw, 2.75rem);
+  align-items: stretch;
+  overflow: hidden;
+  box-shadow: 0 26px 56px -28px rgba(15, 16, 20, 0.52);
+}
+
+@media (min-width: 900px) {
+  .ds-system-banner {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    min-height: clamp(340px, 50vh, 430px);
+  }
+}
+
+.ds-sys-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2.25rem;
+  padding: 0.25rem 0.25rem 0.4rem;
+}
+
+.ds-sys-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: #272B33;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ds-sys-title {
+  font-family: var(--font-sans);
+  font-size: clamp(1.35rem, 2vw, 1.65rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: #FFFFFF;
+  margin-bottom: 0.75rem;
+}
+
+.ds-sys-desc {
+  font-family: var(--font-sans);
+  font-size: clamp(0.84375rem, 1vw, 0.925rem);
+  line-height: 1.62;
+  color: rgba(245, 241, 235, 0.8);
+}
+
+/* Right White Showcase Window Holding Uploaded Composite Design System Image */
+.ds-sys-canvas {
+  position: relative;
+  border-radius: 16px;
+  background: #FFFFFF;
+  border: 1px solid #E3E3E3;
+  overflow: hidden;
+  padding: 0.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: zoom-in;
+}
+
+.ds-sys-canvas img {
+  width: 100%;
+  height: auto;
+  max-height: clamp(250px, 44vh, 410px);
+  object-fit: contain;
+  display: block;
+  border-radius: 12px;
+}
+
+.ds-sys-board {
+  position: relative;
+  width: 124%;
+  max-width: none;
+  display: grid;
+  grid-template-columns: 0.88fr 1.12fr;
+  gap: 10px;
+  padding: 12px;
+  transform: rotate(-12deg) translateY(2px);
+  font-family: 'Outfit', var(--font-sans);
+  color: #2C2C2C;
+}
+
+@media (max-width: 520px) {
+  .ds-sys-board {
+    width: 134%;
+    transform: rotate(-9deg);
+    gap: 8px;
+  }
+}
+
+.ds-sys-img-card {
+  border-radius: 10px;
+  border: 1px solid #E3E3E3;
+  background: #FFFFFF;
+  overflow: hidden;
+  box-shadow: 0 6px 16px rgba(13, 10, 44, 0.06);
+  cursor: zoom-in;
+}
+
+.ds-sys-img-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.ds-sys-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ds-sys-sheet {
+  border-radius: 10px;
+  border: 1px solid #E3E3E3;
+  background: #FFFFFF;
+  padding: 10px 12px;
+  box-shadow: 0 6px 16px rgba(13, 10, 44, 0.05);
+}
+
+.ds-sys-sheet--ag {
+  background: #F5F5FA;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  min-height: 82px;
+}
+
+.ds-sys-ag-glyph {
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: #2C2C2C;
+}
+
+.ds-sys-ag-meta {
+  font-size: 9px;
+  color: #656363;
+  text-align: right;
+  line-height: 1.35;
+}
+
+.ds-sys-sheet-head {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #474747;
+  margin-bottom: 6px;
+}
+
+/* Stepped Horizontal Swatch Rows matching Thrust Sheet */
+.ds-swatch-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ds-swatch-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid #E3E3E3;
+}
+
+.ds-chip {
+  border: none;
+  padding: 6px 5px 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  text-align: left;
+  cursor: pointer;
+  font-family: 'Outfit', sans-serif;
+}
+
+.ds-chip-name {
+  font-size: 7.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ds-chip-hex {
+  font-family: monospace;
+  font-size: 7px;
+  opacity: 0.85;
+}
+
+/* Compact Typography Token Table inside Tilted Sheet */
+.ds-tok-table {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ds-tok-row {
+  display: grid;
+  grid-template-columns: 1.1fr 0.8fr 0.7fr 0.8fr;
+  gap: 4px;
+  align-items: center;
+  padding: 4px 6px;
+  border-radius: 4px;
+  font-size: 8px;
+  background: #F9F9F9;
+  color: #2C2C2C;
+}
+
+.ds-tok-row--head {
+  background: #EFF4FF;
+  color: #3870E9;
+  font-weight: 600;
+  font-size: 7.5px;
+}
+
+/* Component Spec Sheet inside Tilted Board */
+.ds-comp-mini {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ds-comp-mini-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.ds-mini-pill-cta {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: 5px;
+  background: #3870E9;
+  color: #FFFFFF;
+  font-size: 8.5px;
+  font-weight: 500;
+  box-shadow: 0 4px 6px rgba(13, 10, 44, 0.12);
+}
+
+.ds-mini-nav-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 5px;
+  background: #EFF4FF;
+  color: #3870E9;
+  font-size: 8px;
+  font-weight: 600;
+}
+
+.ds-mini-spec-txt {
+  font-family: monospace;
+  font-size: 7.5px;
+  color: #656363;
+}
+
+/* ==========================================================================
+   09 — LEARNINGS (DARK EDITORIAL CLOSING BANNER MATCHING REFERENCE VIDEO)
+   ========================================================================== */
+.ds-closing-card {
+  border-radius: 20px;
+  background: #141518;
+  color: #F5F1EB;
+  padding: clamp(2rem, 4.5vw, 3.25rem);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ds-closing-title {
+  font-family: var(--font-sans);
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  font-weight: 700;
+  color: #93C5FD;
+  margin-bottom: 0.9rem;
+}
+
+.ds-closing-body {
+  font-family: var(--font-sans);
+  font-size: clamp(0.98rem, 1.25vw, 1.125rem);
+  line-height: 1.7;
+  color: rgba(245, 241, 235, 0.9);
+  width: 100%;
+  max-width: none;
+}
+
+/* Lightbox Modal */
+.ds-zoom-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1rem, 3vw, 2rem);
+  background: rgba(16, 17, 20, 0.9);
+  backdrop-filter: blur(8px);
+}
+
+.ds-zoom-overlay[hidden] {
+  display: none;
+}
+
+.ds-zoom-box {
+  width: 100%;
+  max-width: 1180px;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #141518;
+  color: #F5F1EB;
+  overflow: hidden;
+}
+
+.ds-zoom-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1.2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.ds-zoom-x {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: transparent;
+  color: #FFFFFF;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.ds-zoom-x:hover {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.ds-zoom-img-wrap {
+  overflow: auto;
+  padding: 0.75rem;
+  display: flex;
+  justify-content: center;
+  background: #0D0E10;
+}
+
+.ds-zoom-img-wrap img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
 }

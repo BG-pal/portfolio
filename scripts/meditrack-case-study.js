@@ -63,7 +63,7 @@
             <span>All Case Studies</span>
           </a>
 
-          <div class="mt-project-index">PROJECT ${project.number || '001'} OF 04</div>
+          <div class="mt-project-index">PROJECT ${project.number || '01'} OF 04</div>
         </div>
 
         <!-- ================================================================

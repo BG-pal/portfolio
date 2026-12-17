@@ -521,7 +521,7 @@ function initBook() {
 const caseStudies = {
   'ds-jobby': {
     id: 'ds-jobby',
-    number: '004',
+    number: '04',
     title: 'DSJobby — Job Portal and Recruitment Platform',
     productName: 'DSJobby',
     subtitle: 'Connecting job seekers with permanent employment opportunities and accelerating employer talent sourcing.',
@@ -575,7 +575,7 @@ const caseStudies = {
 
   'dsedify': {
     id: 'dsedify',
-    number: '002',
+    number: '02',
     title: 'DSEdify Command Center',
     subtitle: 'A unified education-management platform designed around the needs of different operational teams.',
     category: 'Enterprise SaaS · Education Management Platform',
@@ -592,7 +592,7 @@ const caseStudies = {
 
   'meditrack': {
     id: 'meditrack',
-    number: '001',
+    number: '01',
     title: 'MediTrack — Pharmacy Management Experience',
     category: 'Product Design · SaaS · Mobile',
     role: 'UI/UX Designer — Mobile Experience',
@@ -647,7 +647,7 @@ const caseStudies = {
 
   'dscrm': {
     id: 'dscrm',
-    number: '003',
+    number: '03',
     title: 'DSCRM — Enterprise CRM Platform',
     category: 'Customer Relationship Management · SaaS · Workflow Design',
     role: 'UI/UX Designer',
@@ -726,28 +726,28 @@ const PORTFOLIO_PROJECTS = [
   {
     id: 'meditrack',
     aliases: ['meditrack'],
-    number: '001',
+    number: '01',
     title: 'MediTrack',
     route: '#work/meditrack'
   },
   {
     id: 'dsedify',
     aliases: ['dsedify', 'ds-edify'],
-    number: '002',
+    number: '02',
     title: 'DSEdify Command Center',
     route: '#work/dsedify'
   },
   {
     id: 'dscrm',
     aliases: ['dscrm'],
-    number: '003',
+    number: '03',
     title: 'DSCRM',
     route: '#work/dscrm'
   },
   {
     id: 'ds-jobby',
     aliases: ['ds-jobby', 'dsjobby'],
-    number: '004',
+    number: '04',
     title: 'DSJobby',
     route: '#work/ds-jobby'
   }
@@ -3694,17 +3694,17 @@ window.replayMeditrackStoreMappingVideo = function() {
 
 function renderDSJobbyCaseStudy(project, container) {
   container.innerHTML = `
-    <!-- Top Back Navigation -->
-    <div class="border-b border-[var(--border)] pb-6 mb-12 flex justify-between items-center">
-      <a href="#work" style="text-decoration: none;" class="inline-flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-[0.14em] px-4 py-2 rounded-full border border-[var(--border)] bg-[var(--card)] text-[var(--text-main)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors" aria-label="Back to selected work">
-        <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 12H5m0 0l7 7m-7-7l7-7"/>
+    <!-- Top Navigation -->
+    <div class="mt-topbar">
+      <a href="#work" class="mt-back-link" aria-label="Back to selected work">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5" />
+          <path d="m12 19-7-7 7-7" />
         </svg>
         <span>All Case Studies</span>
       </a>
-      <div class="text-xs font-mono text-[var(--text-sec)] tracking-widest uppercase">
-        PROJECT 004 OF 04
-      </div>
+
+      <div class="mt-project-index">PROJECT ${project.number || '04'} OF 04</div>
     </div>
 
     <!-- Unfilled Line-Art Illustration + Coming Soon State -->
@@ -4951,25 +4951,23 @@ function renderMeditrackCaseStudy(project, container) {
 
 function renderDSCRMCaseStudy(project, container) {
   container.innerHTML = `
-    <!-- Top Back Navigation -->
-    <div class="border-b border-[var(--border)] pb-6 mb-12 flex justify-between items-center">
-      <a href="#work" class="case-study-back-btn inline-flex items-center justify-center w-11 h-11 -ml-2.5 rounded-full text-[var(--accent)] hover:bg-[var(--sec-bg)] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]" aria-label="Back to selected work" title="Back to selected work">
-        <svg class="w-5 h-5 pointer-events-none transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 12H5m0 0l7 7m-7-7l7-7"/>
+    <!-- Top Navigation -->
+    <div class="mt-topbar">
+      <a href="#work" class="mt-back-link" aria-label="Back to selected work">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5" />
+          <path d="m12 19-7-7 7-7" />
         </svg>
-        <span class="sr-only">Back to selected work</span>
+        <span>All Case Studies</span>
       </a>
-      <div class="flex items-center gap-3">
-        <div class="text-xs font-mono text-[var(--text-sec)]">
-          PROJECT 004 OF 04
-        </div>
-      </div>
+
+      <div class="mt-project-index">PROJECT ${project.number || '03'} OF 04</div>
     </div>
 
     <!-- Case Study Header Area -->
     <div class="mb-12">
       <div class="inline-flex items-center gap-2 text-[11px] font-mono text-[var(--accent)] uppercase tracking-wider mb-4">
-        <span>PROJECT 004</span>
+        <span>PROJECT ${project.number || '03'}</span>
         <span>•</span>
         <span>CASE STUDY</span>
       </div>
@@ -5299,17 +5297,17 @@ function renderCaseStudy(project) {
   }
 
   container.innerHTML = `
-    <!-- Top Back Navigation -->
-    <div class="border-b border-[var(--border)] pb-6 mb-12 flex justify-between items-center">
-      <a href="#work" class="case-study-back-btn inline-flex items-center justify-center w-11 h-11 -ml-2.5 rounded-full text-[var(--accent)] hover:bg-[var(--sec-bg)] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]" aria-label="Back to selected work" title="Back to selected work">
-        <svg class="w-5 h-5 pointer-events-none transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 12H5m0 0l7 7m-7-7l7-7"/>
+    <!-- Top Navigation -->
+    <div class="mt-topbar">
+      <a href="#work" class="mt-back-link" aria-label="Back to selected work">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5" />
+          <path d="m12 19-7-7 7-7" />
         </svg>
-        <span class="sr-only">Back to selected work</span>
+        <span>All Case Studies</span>
       </a>
-      <div class="text-xs font-mono text-[var(--text-sec)]">
-        PROJECT ${project.number} OF 04
-      </div>
+
+      <div class="mt-project-index">PROJECT ${project.number} OF 04</div>
     </div>
 
     <!-- 01 — Overview -->

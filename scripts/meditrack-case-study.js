@@ -91,6 +91,14 @@
                 <p>
                   Beyond managing pharmacy operations, MediTrack focuses on making medicine discovery easier for pharmacists through a <strong>visual store mapping experience</strong>.
                 </p>
+                <p>
+                  <a
+                    href="https://www.dyashin.com/meditrack"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="mt-intro-link"
+                  >Get to know MediTrack <span class="mt-intro-link-arrow" aria-hidden="true">↗</span></a>
+                </p>
               </div>
 
               <div class="mt-meta-grid" aria-label="Project metadata">

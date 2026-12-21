@@ -223,6 +223,37 @@
   font-weight: 600;
 }
 
+.mt-intro-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  font-family: var(--font-sans);
+  font-size: clamp(0.9375rem, 1.05vw, 1rem);
+  font-weight: 500;
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--color-accent) 40%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: color var(--duration-fast) ease, text-decoration-color var(--duration-fast) ease, opacity var(--duration-fast) ease;
+}
+
+.mt-intro-link:hover,
+.mt-intro-link:focus-visible {
+  text-decoration-color: var(--color-accent);
+  opacity: 0.88;
+}
+
+.mt-intro-link-arrow {
+  display: inline-block;
+  transition: transform var(--duration-fast) var(--ease-editorial);
+}
+
+.mt-intro-link:hover .mt-intro-link-arrow,
+.mt-intro-link:focus-visible .mt-intro-link-arrow {
+  transform: translate(2px, -2px);
+}
+
 /* ==========================================================================
    SECTION 01 — HERO INTRODUCTION
    ========================================================================== */

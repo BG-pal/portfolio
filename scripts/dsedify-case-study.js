@@ -71,14 +71,7 @@
             </div>
             <div>
               <div class="ds-meta-k">Tools</div>
-              <div class="ds-meta-v">
-                <a
-                  href="https://www.figma.com/design/XQl19LmIgJGrvU9qQQQO4v/DSEdify-Command-App?node-id=0-1&t=1k2ZHMNzmBLpvasK-1"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="ds-meta-link"
-                >Figma ↗</a>
-              </div>
+              <div class="ds-meta-v">Figma</div>
             </div>
           </div>
         </section>

@@ -5290,8 +5290,12 @@ function renderCaseStudy(project) {
     return;
   }
 
-  // Custom dedicated case study for DSCRM (Content-only)
+  // Custom dedicated case study for DSCRM (Editorial Dashboard Case Study)
   if (project.id === 'dscrm') {
+    if (typeof window.renderDSCRMEditorialCaseStudy === 'function') {
+      window.renderDSCRMEditorialCaseStudy(project, container);
+      return;
+    }
     renderDSCRMCaseStudy(project, container);
     return;
   }
